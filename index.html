@@ -379,25 +379,55 @@ async function pickModel(key){
   names.sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || ver(b) - ver(a) || a.length - b.length);
   return names[0] || null;
 }
-async function gemini(parts, schema, temperature, retried){
-  const key = getKey();
-  if(!key) throw new Error("Kein API-Key hinterlegt. Trag ihn unter „Einstellungen“ ein.");
-  const model = getModel().replace(/^models\//, "");
+let geminiStatus = null; // optionaler Callback für Statusmeldungen beim Wiederholen
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function fallbackModels(key, current){
+  const ver = n => parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1]);
+  const names = (await listModels(key)).filter(n => /^gemini-.*flash/.test(n) && n !== current && !/image|tts|audio|live|embed|thinking/.test(n));
+  names.sort((a, b) => (/lite/.test(a) - /lite/.test(b)) || (/preview|exp/.test(a) - /preview|exp/.test(b)) || ver(b) - ver(a));
+  return names.slice(0, 3);
+}
+async function callModel(model, key, body){
   let res;
   try{
     res = await fetch(`${API}/models/${encodeURIComponent(model)}:generateContent`, {
-      method: "POST",
-      headers: {"Content-Type": "application/json", "x-goog-api-key": key},
-      body: JSON.stringify({contents: [{role: "user", parts}], generationConfig: {responseMimeType: "application/json", responseSchema: schema, temperature}})
+      method: "POST", headers: {"Content-Type": "application/json", "x-goog-api-key": key}, body
     });
-  }catch(e){ throw new Error("Keine Verbindung zu Gemini. Bist du online?"); }
+  }catch(e){ return {network: true}; }
   const data = await res.json().catch(() => ({}));
-  if(!res.ok){
-    const msg = (data.error && data.error.message) || res.statusText;
-    if(res.status === 404 && !retried){
-      const m = await pickModel(key).catch(() => null);
-      if(m && m !== model){ LS.set("lq_model", m); return gemini(parts, schema, temperature, true); }
+  return {res, data, msg: (data.error && data.error.message) || res.statusText};
+}
+async function gemini(parts, schema, temperature){
+  const key = getKey();
+  if(!key) throw new Error("Kein API-Key hinterlegt. Trag ihn unter „Einstellungen“ ein.");
+  const say = t => { try{ geminiStatus && geminiStatus(t); }catch(e){} };
+  let model = getModel().replace(/^models\//, "");
+  const body = JSON.stringify({contents: [{role: "user", parts}], generationConfig: {responseMimeType: "application/json", responseSchema: schema, temperature}});
+  const busy = r => r.network || [500, 502, 503, 504].includes(r.res.status) || (r.res.status === 429 && !/quota|per day|limit: 0/i.test(r.msg));
+  let r = await callModel(model, key, body);
+  // überlastet: zweimal kurz warten und neu versuchen
+  for(const wait of [4, 10]){
+    if(r.res && r.res.ok || !busy(r)) break;
+    say(`Gemini ist gerade überlastet. Neuer Versuch in ${wait} Sekunden …`);
+    await sleep(wait * 1000);
+    r = await callModel(model, key, body);
+  }
+  // immer noch überlastet oder Modell weg: auf ein anderes Flash-Modell ausweichen
+  if(!(r.res && r.res.ok) && (busy(r) || (r.res && r.res.status === 404))){
+    const gone = !!(r.res && r.res.status === 404); // Modell abgeschaltet: Ersatz dauerhaft merken
+    const others = await fallbackModels(key, model).catch(() => []);
+    for(const m of others){
+      say(`Weiche auf ${m} aus …`);
+      const r2 = await callModel(m, key, body);
+      if(r2.res && r2.res.ok){ if(gone) LS.set("lq_model", m); r = r2; model = m; break; }
+      if(r2.res && r2.res.status === 404) continue;
+      r = r2;
     }
+  }
+  if(r.network) throw new Error("Keine Verbindung zu Gemini. Bist du online?");
+  const {res, data, msg} = r;
+  if(!res.ok){
+    if([500, 502, 503, 504].includes(res.status)) throw new Error("Gemini ist gerade überlastet, auch die Ausweichmodelle. Das ist meist nach ein paar Minuten vorbei. Probier es gleich nochmal oder nimm solange den Weg über die Gemini-App.");
     if(res.status === 429) throw new Error("Das Limit der kostenlosen Gemini-Stufe ist gerade erreicht. Warte eine Minute oder nimm den Weg über die Gemini-App. (" + msg + ")");
     if(res.status === 404) throw new Error(`Das Modell „${model}“ gibt es nicht. Wähl unter „Einstellungen“ ein anderes.`);
     if(res.status === 413 || /too large|payload|exceeds/i.test(msg)) throw new Error("Die Dateien sind für eine Anfrage zu groß. Wähl weniger Material aus oder lad ein kürzeres Skript hoch.");
@@ -672,6 +702,7 @@ function renderLearn(main){
     try{ o = collect(); }catch(e){ status.className = "status err"; status.textContent = e.message; return; }
     btn.disabled = true; status.className = "status";
     status.replaceChildren(h("span", {class: "spinner"}), "Gemini liest das Material und erstellt die Aufgaben. Bei langen Skripten kann das bis zu einer Minute dauern …");
+    geminiStatus = t => status.replaceChildren(h("span", {class: "spinner"}), t);
     try{
       const all = await IDB.all();
       const files = o.ids.map(id => all.find(x => x.id === id)).filter(Boolean);

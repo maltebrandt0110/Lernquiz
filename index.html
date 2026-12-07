@@ -20,56 +20,82 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{max-width:720px;margin:0 auto;padding:12px 16px 0}
-.brand{font-weight:700;font-size:18px;margin-bottom:8px}
-nav{display:flex;gap:4px;overflow-x:auto}
+.bar{max-width:760px;margin:0 auto;padding:12px 16px 0}
+.brand{font-weight:700;font-size:18px;margin-bottom:6px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav button{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
 nav button.active{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
-main{max-width:720px;margin:0 auto;padding:16px 16px 64px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 72px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
 h2{font-size:20px;margin:0 0 10px}
 h3{font-size:16px;margin:0 0 8px}
 p{margin:0 0 10px}
 .muted{color:var(--muted);font-size:14px}
-label.field{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-input[type=text],input[type=password],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
-textarea{min-height:110px;resize:vertical}
+label.field{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+input[type=text],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+textarea{min-height:100px;resize:vertical}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.row>input[type=text],.row>select{flex:1;min-width:160px}
+.row>*{min-width:0}
+.grow{flex:1;min-width:140px}
 button.btn{background:var(--accent);color:var(--accent-text);border:none;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
 button.btn.secondary{background:var(--accent-soft);color:var(--text)}
 button.btn.danger{background:var(--bad-soft);color:var(--bad)}
 button.btn:disabled{opacity:.5;cursor:default}
-button.link{background:none;border:none;color:var(--accent);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
-.stats{display:flex;gap:10px;margin-bottom:14px}
-.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-.stat b{display:block;font-size:26px;line-height:1.2}
-.stat span{font-size:13px;color:var(--muted)}
-.subj{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.subj:first-of-type{border-top:none}
+button.link{background:none;border:none;color:var(--accent);font:inherit;font-size:14px;cursor:pointer;padding:0;text-decoration:underline}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;user-select:none}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;user-select:none;background:var(--bg)}
 .chip input{margin:0}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--text);margin-right:6px}
-.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
-.progress div{height:100%;background:var(--accent);transition:width .3s}
-.question{font-size:18px;font-weight:600;margin:8px 0 14px}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin-bottom:14px}
+.seg button{flex:1;border:none;background:none;color:var(--muted);font:inherit;font-size:15px;padding:8px 6px;border-radius:7px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--text);margin:0 6px 4px 0}
+.tag.star{background:var(--warn-soft);color:var(--warn)}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress>div{height:100%;background:var(--accent);transition:width .3s}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;flex:1;min-width:60px}
+.meter>div{height:100%}
+.good{color:var(--ok)} .mid{color:var(--warn)} .low{color:var(--bad)}
+.bg-good{background:var(--ok)} .bg-mid{background:var(--warn)} .bg-low{background:var(--bad)}
+.question{font-size:18px;font-weight:600;margin:8px 0 14px;white-space:pre-line}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;background:var(--bg)}
 .opt input{margin-top:4px}
 .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
 .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
-.feedback{border-radius:10px;padding:12px;margin:12px 0}
+.feedback{border-radius:10px;padding:12px;margin:12px 0;white-space:pre-line}
 .feedback.ok{background:var(--ok-soft)}
 .feedback.bad{background:var(--bad-soft)}
 .feedback.warn{background:var(--warn-soft)}
+.feedback.info{background:var(--accent-soft)}
+.steps{margin:6px 0 0;padding-left:22px}
+.steps li{margin-bottom:4px}
 .status{margin-top:10px;font-size:14px}
 .status.err{color:var(--bad)}
-.qitem{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
-.qitem:first-child{border-top:none}
+.list>.item{border-top:1px solid var(--line);padding:10px 0}
+.list>.item:first-child{border-top:none}
+.between{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 details summary{cursor:pointer;font-weight:600}
 .spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.big{font-size:30px;font-weight:700;line-height:1.1}
+.modrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 58px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.modrow .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-block;white-space:nowrap;min-width:44px;text-align:center;font-size:13px;font-weight:600;border-radius:6px;padding:2px 6px;margin:2px 4px 2px 0}
+.pill.good{background:var(--ok-soft)} .pill.mid{background:var(--warn-soft)} .pill.low{background:var(--bad-soft)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 4px;border-top:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;border-top:none}
+td.num,th.num{text-align:right}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart .grid{stroke:var(--line);stroke-width:1}
+svg.chart .axis{fill:var(--muted);font-size:12px}
+svg.chart .line{fill:none;stroke:var(--accent);stroke-width:2.5}
+svg.chart .dot-good{fill:var(--ok)} svg.chart .dot-mid{fill:var(--warn)} svg.chart .dot-low{fill:var(--bad)}
+.mat{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.mat .chip{flex:1;border-radius:10px;min-width:0}
+.mat .chip span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.modedit{border-top:1px solid var(--line);padding:12px 0}
 </style>
 </head>
 <body>
@@ -77,8 +103,10 @@ details summary{cursor:pointer;font-weight:600}
   <div class="bar">
     <div class="brand">Lernquiz</div>
     <nav id="nav">
-      <button data-view="home">Heute</button>
-      <button data-view="new">Neues Quiz</button>
+      <button data-view="home">Übersicht</button>
+      <button data-view="learn">Kapitel-Check</button>
+      <button data-view="test">Testen</button>
+      <button data-view="history">Verlauf</button>
       <button data-view="pool">Fragen</button>
       <button data-view="settings">Einstellungen</button>
     </nav>
@@ -89,26 +117,37 @@ details summary{cursor:pointer;font-weight:600}
 <script>
 "use strict";
 
-/* ---------- Speicher ---------- */
+/* ===================== Grundlagen ===================== */
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, v); }catch(e){ alert("Speichern im Browser nicht möglich: " + e.message); } }
+  set(k, v){ try{ localStorage.setItem(k, v); }catch(e){ alert("Speichern im Browser nicht möglich: " + e.message); } },
+  json(k, d){ try{ return JSON.parse(LS.get(k, "null")) || d; }catch(e){ return d; } }
 };
-function loadDb(){
-  try{
-    const d = JSON.parse(LS.get("lq_data", "null"));
-    if(d && Array.isArray(d.subjects) && Array.isArray(d.questions)) return Object.assign({history: []}, d);
-  }catch(e){}
-  return {subjects: [], questions: [], history: []};
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function pad(n){ return String(n).padStart(2, "0"); }
+function today(){ const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function addDays(s, n){ const [y,m,d] = s.split("-").map(Number); const x = new Date(y, m-1, d+n); return `${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`; }
+function daysBetween(a, b){ const p = s => { const [y,m,d] = s.split("-").map(Number); return Date.UTC(y, m-1, d); }; return Math.round((p(b) - p(a)) / 864e5); }
+function fmtDate(s){ if(!s) return ""; const [y,m,d] = s.split("-"); return `${d}.${m}.${y}`; }
+function fmtDT(iso){ const d = new Date(iso); return `${pad(d.getDate())}.${pad(d.getMonth()+1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function fmtSize(b){ return b >= 1048576 ? (b/1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(b/1024)) + " KB"; }
+function fmtNum(n){ return Number(n).toLocaleString("de-DE", {maximumFractionDigits: 4}); }
+function fmtW(w){ return String(Math.round(w * 10) / 10).replace(".", ","); }
+function shuffle(a){ for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function lvl(p){ return p >= 0.75 ? "good" : p >= 0.5 ? "mid" : "low"; }
+function pctTxt(p){ return Math.round(p * 100) + " %"; }
+function parseNum(s){
+  if(typeof s === "number") return s;
+  let t = String(s == null ? "" : s).replace(/−/g, "-").replace(/[^\d,.\-]/g, "");
+  if(!t || t === "-") return NaN;
+  const c = t.includes(","), d = t.includes(".");
+  if(c && d){ t = t.lastIndexOf(",") > t.lastIndexOf(".") ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, ""); }
+  else if(c){ const parts = t.split(","); t = parts.length > 2 ? parts.join("") : t.replace(",", "."); }
+  else if(d && /^-?\d{1,3}(\.\d{3})+$/.test(t)){ t = t.replace(/\./g, ""); }
+  return parseFloat(t);
 }
-let db = loadDb();
-function save(){ LS.set("lq_data", JSON.stringify(db)); }
-const getKey = () => LS.get("lq_key", "").trim();
-const getModel = () => LS.get("lq_model", "gemini-2.5-flash").trim() || "gemini-2.5-flash";
-const getDaily = () => Math.min(10, Math.max(5, parseInt(LS.get("lq_daily", "8"), 10) || 8));
-if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+function tol(e){ return Math.max(Math.abs(e) * 0.005, 0.01); }
 
-/* ---------- Hilfsfunktionen ---------- */
 function h(tag, props, ...kids){
   const e = document.createElement(tag);
   if(props) for(const [k, v] of Object.entries(props)){
@@ -118,30 +157,98 @@ function h(tag, props, ...kids){
     else if(["value","checked","disabled","selected"].includes(k)) e[k] = v;
     else e.setAttribute(k, v === true ? "" : v);
   }
-  for(const c of kids.flat()){
+  for(const c of kids.flat(3)){
     if(c == null || c === false) continue;
     e.append(c.nodeType ? c : document.createTextNode(String(c)));
   }
   return e;
 }
-const clean = kids => kids.flat().filter(c => c != null && c !== false);
+function clean(kids){ return kids.flat(3).filter(c => c != null && c !== false).map(c => c.nodeType ? c : document.createTextNode(String(c))); }
 function put(el, ...kids){ el.append(...clean(kids)); }
 function fill(el, ...kids){ el.replaceChildren(...clean(kids)); }
-const pad = n => String(n).padStart(2, "0");
-function today(){ const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
-function addDays(s, n){ const [y,m,d] = s.split("-").map(Number); const x = new Date(y, m-1, d+n); return `${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`; }
-function fmtDate(s){ if(!s) return ""; const [y,m,d] = s.split("-"); return `${d}.${m}.${y}`; }
-function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-function shuffle(a){ for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-const subjName = id => (db.subjects.find(s => s.id === id) || {}).name || "Ohne Fach";
-const TYPE_LABEL = {single: "Single Choice", multi: "Multiple Choice", offen: "Offene Frage"};
+function sv(tag, attrs, ...kids){
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for(const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  for(const c of kids.flat()) if(c != null) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+function meter(p, cls){ return h("div", {class: "meter"}, h("div", {class: "bg-" + (cls || lvl(p)), style: `width:${Math.round(Math.max(0, Math.min(1, p)) * 100)}%`})); }
 
-/* ---------- Spaced Repetition (Leitner-Stufen) ---------- */
-const INTERVALS = [0, 2, 5, 10, 21, 45]; // Tage bis zur nächsten Abfrage je Stufe
-function applyResult(q, correct){
+const KIND = {skript: "Skript", uebung: "Übungen", altklausur: "Altklausur"};
+const KIND_LONG = {skript: "Skript bzw. Folien des Moduls", uebung: "Übungsaufgaben", altklausur: "Altklausur (Vorlage für Stil und Niveau)"};
+const MODE = {kapitel: "Kapitel-Check", abschnitt: "Abschnittstest", probe: "Probeklausur", wdh: "Wiederholung", fehler: "Fehler-Training"};
+const TYPE_LABEL = {single: "Single Choice", multi: "Multiple Choice", offen: "Verständnisfrage", rechnung: "Rechenaufgabe"};
+
+/* ===================== Daten ===================== */
+function defaultDb(){
+  const mk = (name, short, weight, chapters) => ({id: uid(), name, short, weight, chapters: chapters || []});
+  return {v: 2, exams: [
+    {id: "bwl3", name: "BWL 3", date: "2026-12-18", modules: [
+      mk("Bilanzierung und Grundzüge der Jahresabschlussanalyse", "Bilanzierung & JA", 66.6, Array.from({length: 9}, (_, i) => `Kapitel ${i+1}`)),
+      mk("Betriebliche Steuerlehre", "Steuerlehre", 33.3)
+    ]},
+    {id: "vbl3", name: "VBL 3 Seefracht", date: "2026-12-22", modules: [
+      mk("Einführung Seefracht 1", "Seefracht 1", 27),
+      mk("Einführung Seefracht 2", "Seefracht 2", 15),
+      mk("Frachtkalkulation Seeverkehr", "Frachtkalkulation", 15),
+      mk("Versenderberatung und Vergleichskalkulation", "Vergleichskalkulation", 10),
+      mk("Incoterms", "Incoterms", 10),
+      mk("Zoll", "Zoll", 11),
+      mk("Vertrieb in der Seefracht", "Vertrieb", 7),
+      mk("Rechtsgrundlagen Haftung See", "Haftung See", 7)
+    ]}
+  ], questions: [], tests: []};
+}
+function loadDb(){
+  try{
+    const d = JSON.parse(LS.get("lq2_data", "null"));
+    if(d && d.v === 2 && Array.isArray(d.exams)) return Object.assign({questions: [], tests: []}, d);
+  }catch(e){}
+  return defaultDb();
+}
+let db = loadDb();
+function save(){ LS.set("lq2_data", JSON.stringify(db)); }
+save();
+try{ localStorage.removeItem("lq_data"); }catch(e){}
+if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+const getKey = () => LS.get("lq_key", "").trim();
+const getModel = () => LS.get("lq_model", "gemini-3.8-flash").trim() || "gemini-3.8-flash";
+const getDaily = () => Math.min(20, Math.max(5, parseInt(LS.get("lq_daily", "10"), 10) || 10));
+
+function exam(id){ return db.exams.find(e => e.id === id); }
+function mod(id){ for(const e of db.exams){ const m = e.modules.find(m => m.id === id); if(m) return m; } return null; }
+function shortName(m){ return m ? (m.short || m.name) : "Gelöschtes Modul"; }
+function chLabel(m, n){
+  if(!n) return "Ganzes Modul";
+  const name = m && m.chapters[n-1];
+  return name && name !== `Kapitel ${n}` ? `Kap. ${n}: ${name}` : `Kapitel ${n}`;
+}
+function scopeLabel(t){
+  const m = mod(t.moduleId), e = exam(t.examId);
+  if(t.mode === "probe") return e ? e.name : "";
+  if(t.mode === "wdh") return e ? e.name : "Alle Klausuren";
+  if(t.mode === "fehler") return "aus " + (t.source || "einem Test");
+  if(!m) return e ? e.name : "";
+  if(!m.chapters.length || (!t.from && !t.to)) return shortName(m);
+  if(t.from === t.to) return `${shortName(m)} · ${chLabel(m, t.from)}`;
+  if(t.from === 1 && t.to === m.chapters.length) return `${shortName(m)} · alle Kapitel`;
+  return `${shortName(m)} · Kap. ${t.from}–${t.to}`;
+}
+function testKey(t){ return [t.mode, t.examId, t.moduleId || "", t.from || 0, t.to || 0].join("|"); }
+function testPct(t, moduleId){
+  const it = moduleId ? t.items.filter(x => x.moduleId === moduleId) : t.items;
+  if(!it.length) return null;
+  return it.reduce((s, x) => s + x.s, 0) / it.length;
+}
+
+/* Wiederholung: Stufen 0–5, falsch = zurück auf 1 */
+const INTERVALS = [0, 2, 4, 7, 14, 30];
+function applyResult(q, score){
   q.seen = (q.seen || 0) + 1;
   q.last = today();
-  if(correct){
+  q.lastScore = score;
+  if(score === 1){
     q.box = Math.min((q.box || 0) + 1, 5);
     q.due = addDays(today(), INTERVALS[q.box]);
     q.right = (q.right || 0) + 1;
@@ -152,22 +259,104 @@ function applyResult(q, correct){
   }
   save();
 }
-function rank(q){ if(q.seen && q.box === 1) return 0; if(q.seen) return 1; return 2; }
-function dueQuestions(subjectId){
+function dueQuestions(examId){
   const t = today();
+  const rank = q => q.seen && q.lastScore < 1 ? 0 : q.seen ? 1 : 2;
   return db.questions
-    .filter(q => (!subjectId || q.subjectId === subjectId) && q.due <= t)
+    .filter(q => (!examId || q.examId === examId) && q.due <= t)
     .sort((a, b) => rank(a) - rank(b) || a.due.localeCompare(b.due));
 }
-function streak(){
-  const days = new Set(db.history.map(x => x.date));
-  let d = today(), n = 0;
-  if(!days.has(d)) d = addDays(d, -1);
-  while(days.has(d)){ n++; d = addDays(d, -1); }
-  return n;
+function prio(q){
+  let p = Math.random() * 1.5;
+  if(!q.seen) p += 2; else if(q.lastScore < 1) p += 3;
+  if(q.wichtig) p += 1;
+  if(q.due <= today()) p += 1;
+  return p;
+}
+function pick(cands, n){
+  const groups = new Map();
+  for(const q of cands){ const k = q.moduleId + "|" + q.chapter; if(!groups.has(k)) groups.set(k, []); groups.get(k).push(q); }
+  const lists = shuffle([...groups.values()].map(l => l.map(q => ({q, p: prio(q)})).sort((a, b) => b.p - a.p).map(x => x.q)));
+  const out = [];
+  while(out.length < n && lists.some(l => l.length)){
+    for(const l of lists) if(l.length && out.length < n) out.push(l.shift());
+  }
+  return shuffle(out);
+}
+function examPlan(examId, n){
+  const e = exam(examId);
+  const rows = e.modules.map(m => ({m, qs: db.questions.filter(q => q.moduleId === m.id), take: 0}));
+  const totalW = e.modules.reduce((s, m) => s + m.weight, 0) || 1;
+  let pool = rows.filter(r => r.qs.length);
+  let remaining = Math.min(n, pool.reduce((s, r) => s + r.qs.length, 0));
+  while(remaining > 0 && pool.length){
+    const W = pool.reduce((s, r) => s + r.m.weight, 0) || 1;
+    const raw = pool.map(r => { const x = remaining * r.m.weight / W; return {r, x, f: Math.floor(x)}; });
+    let given = raw.reduce((s, x) => s + x.f, 0);
+    raw.sort((a, b) => (b.x - b.f) - (a.x - a.f));
+    for(let i = 0; given < remaining; i = (i + 1) % raw.length){ raw[i].f++; given++; }
+    let used = 0;
+    for(const x of raw){ const t = Math.min(x.r.qs.length - x.r.take, x.f); x.r.take += t; used += t; }
+    remaining -= used;
+    pool = pool.filter(r => r.take < r.qs.length);
+    if(!used) break;
+  }
+  rows.forEach(r => r.ideal = n * r.m.weight / totalW);
+  return rows;
+}
+function modStats(m){
+  const qs = db.questions.filter(q => q.moduleId === m.id);
+  const ok = qs.filter(q => q.seen && q.lastScore === 1).length;
+  const seen = qs.filter(q => q.seen).length;
+  const chTotal = m.chapters.length;
+  const chDone = chTotal ? new Set(qs.map(q => q.chapter).filter(Boolean)).size : (qs.length ? 1 : 0);
+  return {n: qs.length, ok, seen, pct: qs.length ? ok / qs.length : 0, chDone, chTotal};
+}
+function examReady(e){
+  const W = e.modules.reduce((s, m) => s + m.weight, 0) || 1;
+  return e.modules.reduce((s, m) => s + m.weight * modStats(m).pct, 0) / W;
 }
 
-/* ---------- Gemini ---------- */
+/* ===================== Materialspeicher (IndexedDB) ===================== */
+const IDB = {
+  _db: null,
+  open(){
+    if(this._db) return Promise.resolve(this._db);
+    return new Promise((ok, fail) => {
+      let r;
+      try{ r = indexedDB.open("lernquiz", 1); }catch(e){ return fail(e); }
+      r.onupgradeneeded = () => r.result.createObjectStore("files", {keyPath: "id"});
+      r.onsuccess = () => { this._db = r.result; ok(r.result); };
+      r.onerror = () => fail(r.error);
+    });
+  },
+  async run(mode, fn){
+    const d = await this.open();
+    return new Promise((ok, fail) => {
+      const t = d.transaction("files", mode);
+      const req = fn(t.objectStore("files"));
+      t.oncomplete = () => ok(req && req.result);
+      t.onerror = () => fail(t.error);
+      t.onabort = () => fail(t.error || new Error("Speichern abgebrochen (Speicher voll?)"));
+    });
+  },
+  all(){ return this.run("readonly", s => s.getAll()); },
+  put(x){ return this.run("readwrite", s => s.put(x)); },
+  del(id){ return this.run("readwrite", s => s.delete(id)); }
+};
+function b64(buf){
+  const u = new Uint8Array(buf);
+  let s = "";
+  for(let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function guessKind(name){
+  if(/klausur/i.test(name)) return "altklausur";
+  if(/übung|uebung|aufgabe|tutorium/i.test(name)) return "uebung";
+  return "skript";
+}
+
+/* ===================== Gemini ===================== */
 const API = "https://generativelanguage.googleapis.com/v1beta";
 function parseJSON(text){
   let t = String(text).trim().replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
@@ -176,7 +365,21 @@ function parseJSON(text){
   if(a >= 0 && b > a) return JSON.parse(t.slice(a, b+1));
   throw new Error("Die Antwort war kein gültiges JSON.");
 }
-async function gemini(parts, schema, temperature){
+async function listModels(key){
+  const r = await fetch(`${API}/models?pageSize=200`, {headers: {"x-goog-api-key": key}});
+  const d = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error((d.error && d.error.message) || r.statusText);
+  return (d.models || [])
+    .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+    .map(m => m.name.replace(/^models\//, ""));
+}
+async function pickModel(key){
+  const ver = n => parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1]);
+  const names = (await listModels(key)).filter(n => /^gemini-.*flash/.test(n) && !/lite|image|tts|audio|live|exp|embed|thinking/.test(n));
+  names.sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || ver(b) - ver(a) || a.length - b.length);
+  return names[0] || null;
+}
+async function gemini(parts, schema, temperature, retried){
   const key = getKey();
   if(!key) throw new Error("Kein API-Key hinterlegt. Trag ihn unter „Einstellungen“ ein.");
   const model = getModel().replace(/^models\//, "");
@@ -185,18 +388,20 @@ async function gemini(parts, schema, temperature){
     res = await fetch(`${API}/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
       headers: {"Content-Type": "application/json", "x-goog-api-key": key},
-      body: JSON.stringify({
-        contents: [{role: "user", parts}],
-        generationConfig: {responseMimeType: "application/json", responseSchema: schema, temperature}
-      })
+      body: JSON.stringify({contents: [{role: "user", parts}], generationConfig: {responseMimeType: "application/json", responseSchema: schema, temperature}})
     });
   }catch(e){ throw new Error("Keine Verbindung zu Gemini. Bist du online?"); }
   const data = await res.json().catch(() => ({}));
   if(!res.ok){
     const msg = (data.error && data.error.message) || res.statusText;
-    if(res.status === 429) throw new Error("Das Limit der kostenlosen Gemini-Stufe ist gerade erreicht. Warte eine Minute oder probier es später noch mal. (" + msg + ")");
-    if(res.status === 404) throw new Error(`Das Modell „${model}“ gibt es nicht oder es ist für deinen Key nicht freigeschaltet. Wähl unter „Einstellungen“ ein anderes.`);
-    if(/api key|API_KEY/i.test(msg)) throw new Error("Gemini akzeptiert den API-Key nicht. Prüf ihn unter „Einstellungen“.");
+    if(res.status === 404 && !retried){
+      const m = await pickModel(key).catch(() => null);
+      if(m && m !== model){ LS.set("lq_model", m); return gemini(parts, schema, temperature, true); }
+    }
+    if(res.status === 429) throw new Error("Das Limit der kostenlosen Gemini-Stufe ist gerade erreicht. Warte eine Minute oder nimm den Weg über die Gemini-App. (" + msg + ")");
+    if(res.status === 404) throw new Error(`Das Modell „${model}“ gibt es nicht. Wähl unter „Einstellungen“ ein anderes.`);
+    if(res.status === 413 || /too large|payload|exceeds/i.test(msg)) throw new Error("Die Dateien sind für eine Anfrage zu groß. Wähl weniger Material aus oder lad ein kürzeres Skript hoch.");
+    if(/api key|API_KEY|unauthenticated/i.test(msg)) throw new Error("Gemini akzeptiert den API-Key nicht. Prüf ihn unter „Einstellungen“. (" + msg + ")");
     throw new Error(`Gemini-Fehler ${res.status}: ${msg}`);
   }
   const cand = data.candidates && data.candidates[0];
@@ -209,367 +414,597 @@ async function gemini(parts, schema, temperature){
 }
 const QUIZ_SCHEMA = {
   type: "OBJECT",
-  properties: {
-    fragen: {
-      type: "ARRAY",
-      items: {
-        type: "OBJECT",
-        properties: {
-          typ: {type: "STRING", enum: ["single", "multi", "offen"]},
-          frage: {type: "STRING"},
-          optionen: {type: "ARRAY", items: {type: "STRING"}},
-          richtig: {type: "ARRAY", items: {type: "INTEGER"}},
-          musterantwort: {type: "STRING"},
-          erklaerung: {type: "STRING"}
-        },
-        required: ["typ", "frage", "erklaerung"]
-      }
-    }
-  },
+  properties: {fragen: {type: "ARRAY", items: {type: "OBJECT", properties: {
+    typ: {type: "STRING", enum: ["single", "multi", "offen", "rechnung"]},
+    frage: {type: "STRING"},
+    optionen: {type: "ARRAY", items: {type: "STRING"}},
+    richtig: {type: "ARRAY", items: {type: "INTEGER"}},
+    musterantwort: {type: "STRING"},
+    ergebnis: {type: "NUMBER"},
+    einheit: {type: "STRING"},
+    loesungsweg: {type: "ARRAY", items: {type: "STRING"}},
+    erklaerung: {type: "STRING"},
+    wichtig: {type: "BOOLEAN"},
+    quelle: {type: "STRING"}
+  }, required: ["typ", "frage", "erklaerung"]}}},
   required: ["fragen"]
 };
-const GRADE_SCHEMA = {
-  type: "OBJECT",
-  properties: {
-    bewertung: {type: "STRING", enum: ["richtig", "teilweise", "falsch"]},
-    feedback: {type: "STRING"}
-  },
-  required: ["bewertung", "feedback"]
-};
+const GRADE_SCHEMA = {type: "OBJECT", properties: {bewertung: {type: "STRING", enum: ["richtig", "teilweise", "falsch"]}, feedback: {type: "STRING"}}, required: ["bewertung", "feedback"]};
 
-function buildPrompt(n, types, subject, existing, forChat){
+function buildPrompt(o, forChat){
   const desc = {
     single: "Single Choice: genau 4 Antwortoptionen, genau eine ist richtig",
     multi: "Multiple Choice: 4 oder 5 Antwortoptionen, davon 2 oder 3 richtig",
-    offen: "offene Frage: lässt sich in 1 bis 3 Sätzen beantworten"
+    offen: "Verständnisfrage (typ \"offen\"): in 2 bis 4 Sätzen beantwortbar, z. B. warum, wozu, Unterschied zwischen, was passiert wenn",
+    rechnung: "Rechenaufgabe (typ \"rechnung\"): vollständige Aufgabenstellung mit allen Zahlen und einem eindeutigen Endergebnis"
   };
-  let p = `Du erstellst Lernkontrollfragen für das Hochschulfach „${subject}“. Grundlage ist ausschließlich das mitgelieferte Vorlesungsmaterial.
+  const scope = o.ch
+    ? `Abgefragt wird nur: ${chLabel(o.m, o.ch)}. Frag ausschließlich Inhalte dieses Kapitels ab, auch wenn das Material mehr enthält.`
+    : "Abgefragt wird das gesamte Modul.";
+  let p = `Du erstellst Übungsaufgaben zur Klausurvorbereitung für einen BWL-Studenten (dual, Schwerpunkt Logistik). Die Klausur „${o.e.name}“ dauert 120 Minuten und bringt 120 Punkte.
+Modul: ${o.m.name} (${fmtW(o.m.weight)} % der Klausur).
+${scope}${o.pages ? `\nDer relevante Teil steht im Skript auf den Seiten ${o.pages}.` : ""}
 
-Erstelle genau ${n} Fragen. Verteile sie möglichst gleichmäßig auf diese Fragetypen:
-${types.map(t => "- " + desc[t]).join("\n")}
+Erstelle genau ${o.n} Aufgaben. Verteile sie möglichst gleichmäßig auf diese Typen:
+${o.types.map(t => "- " + desc[t]).join("\n")}
 
 Regeln:
-- Frag nach dem, was in einer Klausur drankommen würde: zentrale Begriffe, Zusammenhänge, Ursache und Wirkung, Vor- und Nachteile, Berechnungen, Anwendung auf ein kurzes Praxisbeispiel.
-- Keine Fragen zu Organisatorischem (Termine, Prüfungsform, Dozent, Gliederung, Foliennummern, Literaturangaben).
-- Falsche Antwortoptionen müssen plausibel klingen und ungefähr so lang sein wie die richtigen. Keine Optionen wie „alle genannten“ oder „keine der genannten“.
-- „richtig“ enthält die nullbasierten Indizes der korrekten Optionen. Bei offenen Fragen bleiben „optionen“ und „richtig“ leer.
-- Bei offenen Fragen nennt „musterantwort“ die Kernpunkte, die eine vollständige Antwort enthalten muss.
-- „erklaerung“: ein bis zwei Sätze, warum die Lösung stimmt.
+- Grundlage ist ausschließlich das mitgelieferte Material.
+- Frag das ab, was in dieser Klausur Punkte bringt: zentrale Begriffe, Zusammenhänge, Abgrenzungen, Berechnungen und ihre Interpretation, Anwendung auf kurze Praxisfälle.`;
+  if(o.preferEx) p += `
+- Im Material stehen Beispiel- und Übungsaufgaben. Nimm sie bevorzugt als Vorlage: gleiche Logik und Struktur, die Zahlen darfst du leicht verändern. Aufgaben, die als besonders wichtig oder klausurrelevant markiert sind oder so ähnlich in einer Altklausur vorkommen, haben Vorrang. Setz bei solchen Aufgaben "wichtig" auf true.`;
+  if(o.hasAlt) p += `
+- Die Altklausur zeigt Stil, Niveau und typische Aufgabenformate. Orientier dich daran, übernimm aber nur Aufgaben, die zum abgefragten Stoff passen.`;
+  p += `
+- Rechenaufgaben: Die Aufgabenstellung enthält alle nötigen Zahlen und sagt, worauf gerundet wird. "ergebnis" ist das Endergebnis als reine Zahl mit Punkt als Dezimaltrenner, "einheit" z. B. EUR, USD, t, cbm oder %. "loesungsweg" besteht aus 3 bis 8 Schritten, jeder mit Formel bzw. Rechnung und Zwischenergebnis. Hat eine Vorlage mehrere Teilaufgaben, mach daraus mehrere Rechenaufgaben oder frag das wichtigste Ergebnis ab und nenn die Zwischenergebnisse im Lösungsweg.
+- "erklaerung" ist für das Verständnis da, nicht zum Wiederholen der Lösung: In 2 bis 4 Sätzen die Logik dahinter. Bei Rechenaufgaben: warum man so rechnet und was das Ergebnis betriebswirtschaftlich bzw. für die Praxis bedeutet.
+- Single und Multiple Choice: "richtig" enthält die nullbasierten Indizes der richtigen Optionen. Falsche Optionen sind plausibel (typische Denkfehler, verwechselte Begriffe, falsche Rechenschritte) und etwa so lang wie die richtigen. Keine Optionen wie „alle genannten“.
+- Verständnisfragen: "musterantwort" nennt die Kernpunkte, die eine volle Antwort enthalten muss.
+- "quelle": Fundstelle im Material, z. B. „Skript S. 34, Übung 3.2“ oder „Altklausur Aufgabe 4“. Leer lassen, wenn die Aufgabe frei formuliert ist.
+- Felder, die ein Typ nicht braucht, bleiben leer.
+- Keine Fragen zu Organisatorischem (Termine, Gliederung, Literatur, Dozent).
 - Alles auf Deutsch.`;
-  if(existing.length){
-    p += `\n\nDiese Fragen gibt es zu dem Fach bereits. Stelle keine inhaltsgleichen:\n` + existing.map(x => "- " + x).join("\n");
-  }
-  if(forChat){
-    p += `\n\nAntworte ausschließlich mit JSON in genau diesem Format, ohne Text davor oder danach:
-{"fragen":[{"typ":"single","frage":"...","optionen":["...","...","...","..."],"richtig":[0],"musterantwort":"","erklaerung":"..."}]}`;
-  }
+  if(o.existing.length) p += `\n\nDiese Aufgaben gibt es zu dem Stoff schon. Stell keine inhaltsgleichen:\n` + o.existing.map(x => "- " + x).join("\n");
+  if(forChat) p += `
+
+Antworte ausschließlich mit JSON in genau diesem Format, ohne Text davor oder danach:
+{"fragen":[
+{"typ":"single","frage":"...","optionen":["...","...","...","..."],"richtig":[1],"erklaerung":"...","wichtig":false,"quelle":""},
+{"typ":"rechnung","frage":"...","ergebnis":1234.5,"einheit":"EUR","loesungsweg":["1. ...","2. ..."],"erklaerung":"...","wichtig":true,"quelle":"Skript S. 12, Übung 2"},
+{"typ":"offen","frage":"...","musterantwort":"...","erklaerung":"...","wichtig":false,"quelle":""}
+]}`;
   return p;
 }
-
 function normalize(raw){
   const arr = Array.isArray(raw) ? raw : (raw && (raw.fragen || raw.questions)) || [];
   const out = [];
   for(const q of arr){
     if(!q || typeof q.frage !== "string" || !q.frage.trim()) continue;
-    const frage = q.frage.trim();
-    const erklaerung = String(q.erklaerung || "").trim();
-    let typ = String(q.typ || "").toLowerCase();
+    const base = {frage: q.frage.trim(), erklaerung: String(q.erklaerung || "").trim(), wichtig: !!q.wichtig, quelle: String(q.quelle || "").trim()};
+    const typ = String(q.typ || "").toLowerCase();
+    const steps = (Array.isArray(q.loesungsweg) ? q.loesungsweg : []).map(String).map(s => s.trim()).filter(Boolean);
+    if(typ.startsWith("rech")){
+      const e = parseNum(q.ergebnis);
+      if(Number.isFinite(e)) out.push(Object.assign(base, {typ: "rechnung", ergebnis: e, einheit: String(q.einheit || "").trim(), loesungsweg: steps}));
+      else out.push(Object.assign(base, {typ: "offen", musterantwort: steps.join("\n") || String(q.musterantwort || "")}));
+      continue;
+    }
     if(typ === "offen" || typ === "open"){
-      out.push({typ: "offen", frage, musterantwort: String(q.musterantwort || erklaerung).trim(), erklaerung});
+      out.push(Object.assign(base, {typ: "offen", musterantwort: String(q.musterantwort || base.erklaerung).trim()}));
       continue;
     }
     const optionen = (Array.isArray(q.optionen) ? q.optionen : []).map(String).map(s => s.trim()).filter(Boolean);
-    const richtig = [...new Set((Array.isArray(q.richtig) ? q.richtig : []).map(Number))]
-      .filter(i => Number.isInteger(i) && i >= 0 && i < optionen.length);
+    const richtig = [...new Set((Array.isArray(q.richtig) ? q.richtig : []).map(Number))].filter(i => Number.isInteger(i) && i >= 0 && i < optionen.length);
     if(optionen.length < 2 || !richtig.length) continue;
-    typ = (richtig.length > 1 || typ === "multi") ? "multi" : "single";
-    out.push({typ, frage, optionen, richtig, erklaerung});
+    out.push(Object.assign(base, {typ: richtig.length > 1 || typ === "multi" ? "multi" : "single", optionen, richtig}));
   }
   return out;
 }
-function addQuestions(list, subjectId, source){
+function addQuestions(list, examId, moduleId, chapter, source){
   const t = today();
-  const added = list.map(q => Object.assign({id: uid(), subjectId, source, created: t, box: 0, due: t, seen: 0, right: 0, wrong: 0}, q));
+  const added = list.map(q => Object.assign({id: uid(), examId, moduleId, chapter: chapter || 0, source, created: t, box: 0, due: t, seen: 0, right: 0, wrong: 0}, q));
   db.questions.push(...added);
   save();
   return added;
 }
 
-async function readFiles(files){
-  const parts = [], names = [], texts = [];
-  let size = 0;
-  for(const f of files){
-    names.push(f.name);
-    size += f.size;
-    if(f.type === "application/pdf" || /\.pdf$/i.test(f.name)){
-      const b64 = await new Promise((ok, fail) => {
-        const r = new FileReader();
-        r.onload = () => ok(String(r.result).split(",")[1]);
-        r.onerror = () => fail(r.error);
-        r.readAsDataURL(f);
-      });
-      parts.push({inline_data: {mime_type: "application/pdf", data: b64}});
-    }else{
-      const t = await f.text();
-      texts.push(`Inhalt von ${f.name}:\n${t}`);
-    }
-  }
-  return {parts, names, texts, size};
-}
-
-/* ---------- Navigation ---------- */
+/* ===================== Navigation ===================== */
 let view = "home";
 let session = null;
-function go(v){
-  if(session && v !== "quiz" && !confirm("Quiz abbrechen? Bereits beantwortete Fragen bleiben gespeichert.")) return;
-  if(v !== "quiz" && session){ finishSession(true); }
+function go(v, opts){
+  if(session){
+    if(!confirm("Test beenden? Was du schon beantwortet hast, wird im Verlauf gespeichert.")) return;
+    finishSession(true);
+  }
   view = v;
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
   const main = document.getElementById("main");
   main.replaceChildren();
-  ({home: renderHome, new: renderNew, pool: renderPool, settings: renderSettings, quiz: renderQuiz})[v](main);
+  ({home: renderHome, learn: renderLearn, test: renderTest, history: renderHistory, pool: renderPool, settings: renderSettings})[v](main, opts || {});
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("#nav button").forEach(b => b.addEventListener("click", () => go(b.dataset.view)));
 
-/* ---------- Ansicht: Heute ---------- */
-function renderHome(main){
-  const due = dueQuestions();
-  const todayDone = db.history.filter(x => x.date === today()).reduce((s, x) => s + x.total, 0);
-  main.append(h("div", {class: "stats"},
-    h("div", {class: "stat"}, h("b", null, streak()), h("span", null, "Tage in Folge")),
-    h("div", {class: "stat"}, h("b", null, due.length), h("span", null, "heute fällig")),
-    h("div", {class: "stat"}, h("b", null, todayDone), h("span", null, "heute beantwortet"))
-  ));
-  if(!getKey()){
-    main.append(h("div", {class: "card feedback warn"},
-      h("p", null, "Noch kein Gemini-API-Key hinterlegt. Ohne Key kannst du Quizze nur über die Gemini-App erzeugen und offene Fragen selbst bewerten."),
-      h("button", {class: "link", onclick: () => go("settings")}, "Zu den Einstellungen")));
-  }
-  if(!db.subjects.length){
-    main.append(h("div", {class: "card"},
-      h("h2", null, "Los geht’s"),
-      h("p", null, "Leg unter „Neues Quiz“ dein erstes Fach an und lade die Folien der letzten Vorlesung hoch."),
-      h("button", {class: "btn", onclick: () => go("new")}, "Erstes Quiz erstellen")));
-    return;
-  }
-  const card = h("div", {class: "card"}, h("h2", null, "Tagesquiz"));
-  if(due.length){
-    card.append(h("p", {class: "muted"}, `Bis zu ${getDaily()} Fragen. Was du falsch hattest, kommt zuerst.`),
-      h("button", {class: "btn", onclick: () => startQuiz(due.slice(0, getDaily()), null)}, "Alle Fächer starten"));
-  }else{
-    card.append(h("p", {class: "muted"}, "Für heute ist nichts mehr fällig. Lad neues Material hoch oder schau morgen wieder rein."));
-  }
-  main.append(card);
-  const list = h("div", {class: "card"}, h("h3", null, "Nach Fach"));
-  for(const s of db.subjects){
-    const d = dueQuestions(s.id);
-    const total = db.questions.filter(q => q.subjectId === s.id).length;
-    list.append(h("div", {class: "subj"},
-      h("div", null, h("div", null, s.name), h("div", {class: "muted"}, `${total} Fragen · ${d.length} fällig`)),
-      h("button", {class: "btn secondary", disabled: !d.length, onclick: () => startQuiz(d.slice(0, getDaily()), s.id)}, "Üben")));
-  }
-  main.append(list);
+function examSelect(val, allLabel){
+  const s = h("select", null, allLabel ? h("option", {value: ""}, allLabel) : null, db.exams.map(e => h("option", {value: e.id}, e.name)));
+  s.value = val != null && [...s.options].some(o => o.value === val) ? val : s.options[0].value;
+  return s;
+}
+function fillModules(sel, examId, val, allLabel){
+  const e = exam(examId);
+  fill(sel, allLabel ? h("option", {value: ""}, allLabel) : null, (e ? e.modules : []).map(m => h("option", {value: m.id}, m.name)));
+  if(val != null && [...sel.options].some(o => o.value === val)) sel.value = val;
 }
 
-/* ---------- Ansicht: Neues Quiz ---------- */
-function subjectPicker(selectedId){
-  const sel = h("select", {id: "subject"},
-    h("option", {value: ""}, "Fach wählen …"),
-    db.subjects.map(s => h("option", {value: s.id, selected: s.id === selectedId}, s.name)));
-  const inp = h("input", {type: "text", placeholder: "Neues Fach, z. B. Supply Chain Management"});
-  const add = h("button", {class: "btn secondary", onclick: () => {
-    const name = inp.value.trim();
-    if(!name) return;
-    let s = db.subjects.find(x => x.name.toLowerCase() === name.toLowerCase());
-    if(!s){ s = {id: uid(), name}; db.subjects.push(s); save(); sel.append(h("option", {value: s.id}, s.name)); }
-    sel.value = s.id; inp.value = "";
-  }}, "Anlegen");
-  return {sel, el: h("div", null, h("div", {class: "row"}, sel), h("div", {class: "row", style: "margin-top:8px"}, inp, add))};
+/* ===================== Übersicht ===================== */
+function renderHome(main){
+  const t = today();
+  const exams = db.exams.slice().sort((a, b) => (a.date || "9").localeCompare(b.date || "9"));
+  if(!getKey()) main.append(h("div", {class: "card feedback warn"},
+    "Noch kein Gemini-API-Key hinterlegt. ", h("button", {class: "link", onclick: () => go("settings")}, "Zu den Einstellungen")));
+  if(!db.questions.length) main.append(h("div", {class: "card"},
+    h("h2", null, "So startest du"),
+    h("p", null, "1. Unter „Kapitel-Check“ Modul und Kapitel wählen, Skript hochladen (wird gespeichert) und dich direkt testen."),
+    h("p", null, "2. Nach ein paar Kapiteln unter „Testen“ einen Abschnittstest über mehrere Kapitel machen."),
+    h("p", null, "3. Kurz vor der Klausur: Probeklausur, gewichtet nach Modulen."),
+    h("p", {class: "muted"}, "Jedes Ergebnis landet im Verlauf, damit du siehst, ob du besser wirst."),
+    h("button", {class: "btn", onclick: () => go("learn")}, "Ersten Kapitel-Check starten")));
+
+  for(const e of exams){
+    const left = e.date ? daysBetween(t, e.date) : null;
+    const ready = examReady(e);
+    const due = dueQuestions(e.id).length;
+    const gap = e.modules.map(m => ({m, s: modStats(m)})).sort((a, b) => b.m.weight * (1 - b.s.pct) - a.m.weight * (1 - a.s.pct))[0];
+    const card = h("div", {class: "card"},
+      h("div", {class: "between"},
+        h("div", null, h("h2", {style: "margin:0"}, e.name),
+          h("div", {class: "muted"}, left == null ? "Kein Datum" : left > 0 ? `in ${left} ${left === 1 ? "Tag" : "Tagen"} · ${fmtDate(e.date)}` : left === 0 ? "Heute!" : `war am ${fmtDate(e.date)}`)),
+        h("div", {style: "text-align:right"}, h("div", {class: "big " + lvl(ready)}, pctTxt(ready)), h("div", {class: "muted"}, "sicher, gewichtet"))),
+      h("div", {style: "margin-top:12px"},
+        e.modules.map(m => {
+          const s = modStats(m);
+          const lastT = db.tests.slice().reverse().find(x => x.items.some(i => i.moduleId === m.id));
+          return h("div", {class: "modrow"},
+            h("div", {class: "name", title: m.name}, shortName(m), h("span", {class: "muted"}, ` ${fmtW(m.weight)} %`)),
+            h("div", null, meter(s.pct), h("div", {class: "muted", style: "font-size:12px"}, s.n ? `${s.ok}/${s.n} sicher` + (s.chTotal ? ` · Kap. ${s.chDone}/${s.chTotal}` : "") : "noch keine Fragen")),
+            h("div", {style: "text-align:right"}, lastT ? h("span", {class: "pill " + lvl(testPct(lastT, m.id))}, pctTxt(testPct(lastT, m.id))) : h("span", {class: "muted"}, "–")));
+        })),
+      h("p", {class: "muted", style: "margin-top:10px"}, "Balken: Anteil der Fragen, die du zuletzt richtig hattest. Rechts: letztes Testergebnis im Modul."),
+      gap && gap.m.weight ? h("p", {class: "muted"}, `Größte Punktelücke: ${gap.m.name} (${fmtW(gap.m.weight)} % der Klausur, ${pctTxt(gap.s.pct)} sicher).`) : null,
+      h("div", {class: "actions"},
+        h("button", {class: "btn", onclick: () => go("test", {mode: "probe", exam: e.id})}, "Probeklausur"),
+        h("button", {class: "btn secondary", disabled: !due, onclick: () => startSession({mode: "wdh", examId: e.id}, dueQuestions(e.id).slice(0, getDaily()))}, `Wiederholung (${due} fällig)`)));
+    main.append(card);
+  }
+  if(db.tests.length){
+    const last = db.tests.slice(-5).reverse();
+    main.append(h("div", {class: "card"}, h("div", {class: "between"}, h("h3", null, "Letzte Tests"), h("button", {class: "link", onclick: () => go("history")}, "Ganzer Verlauf")),
+      h("div", {class: "list"}, last.map(x => testRow(x, false)))));
+  }
 }
-function renderNew(main){
-  const picker = subjectPicker(LS.get("lq_lastSubject", ""));
-  const file = h("input", {type: "file", accept: ".pdf,.txt,.md,application/pdf,text/plain", multiple: true});
-  const notes = h("textarea", {placeholder: "Optional: eigene Notizen oder Text hier einfügen"});
-  const count = h("input", {type: "range", min: 5, max: 10, value: getDaily(), style: "width:100%"});
+
+/* ===================== Kapitel-Check (neue Fragen) ===================== */
+function renderLearn(main){
+  const st = LS.json("lq2_learn", {});
+  const exSel = examSelect(st.exam);
+  const modSel = h("select");
+  const chSel = h("select");
+  const pages = h("input", {type: "text", placeholder: "z. B. 12–34 (leer lassen, wenn das Material nur dieses Kapitel enthält)", value: ""});
+  const matList = h("div");
+  const notes = h("textarea", {placeholder: "Optional: eigene Notizen, z. B. „Dozent meinte, Aufgabe 3.4 kommt sicher dran“"});
+  const count = h("input", {type: "range", min: 5, max: 15, value: st.n || 8, style: "width:100%"});
   const countLbl = h("span", null, count.value);
   count.addEventListener("input", () => countLbl.textContent = count.value);
-  const types = ["single", "multi", "offen"].map(t => h("input", {type: "checkbox", value: t, checked: true}));
+  const savedTypes = st.types || ["single", "multi", "offen", "rechnung"];
+  const types = ["single", "multi", "offen", "rechnung"].map(t => h("input", {type: "checkbox", value: t, checked: savedTypes.includes(t)}));
+  const preferEx = h("input", {type: "checkbox", checked: st.preferEx !== false});
   const status = h("div", {class: "status"});
-  const btn = h("button", {class: "btn"}, "Quiz erstellen");
+  const btn = h("button", {class: "btn"}, "Fragen erstellen und loslegen");
+
+  // Upload
+  const fileInp = h("input", {type: "file", accept: ".pdf,.txt,.md,application/pdf,text/plain", multiple: true});
+  const kindSel = h("select", null, Object.entries(KIND_LONG).map(([k, v]) => h("option", {value: k}, v)));
+  const scopeSel = h("select", null, h("option", {value: "mod"}, "Nur für dieses Modul"), h("option", {value: "exam"}, "Für die ganze Klausur"));
+  const upStatus = h("div", {class: "status"});
+  fileInp.addEventListener("change", () => {
+    const f = fileInp.files[0]; if(!f) return;
+    kindSel.value = guessKind(f.name);
+    scopeSel.value = kindSel.value === "altklausur" ? "exam" : "mod";
+  });
+  kindSel.addEventListener("change", () => { if(kindSel.value === "altklausur") scopeSel.value = "exam"; });
+  const addBtn = h("button", {class: "btn secondary", onclick: async () => {
+    if(!fileInp.files.length){ upStatus.className = "status err"; upStatus.textContent = "Wähl zuerst eine Datei aus."; return; }
+    addBtn.disabled = true; upStatus.className = "status"; upStatus.textContent = "Speichere …";
+    try{
+      for(const f of fileInp.files){
+        const data = await f.arrayBuffer();
+        await IDB.put({id: uid(), examId: exSel.value, moduleId: scopeSel.value === "mod" ? modSel.value : "", kind: kindSel.value, name: f.name,
+          type: f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : "text/plain"), size: f.size, data, added: today()});
+      }
+      fileInp.value = ""; upStatus.textContent = "Gespeichert. Ab jetzt musst du die Datei nicht mehr neu hochladen.";
+      drawMats();
+    }catch(e){ upStatus.className = "status err"; upStatus.textContent = "Speichern fehlgeschlagen: " + e.message; }
+    finally{ addBtn.disabled = false; }
+  }}, "Hinzufügen");
+
+  function remember(){
+    LS.set("lq2_learn", JSON.stringify({exam: exSel.value, mod: modSel.value, ch: chSel.value, n: +count.value,
+      types: types.filter(c => c.checked).map(c => c.value), preferEx: preferEx.checked}));
+  }
+  function fillCh(){
+    const m = mod(modSel.value);
+    fill(chSel, m.chapters.map((c, i) => h("option", {value: i + 1}, chLabel(m, i + 1))), h("option", {value: 0}, "Ganzes Modul (ohne Kapitel)"));
+    if(st.mod === m.id && st.ch != null && [...chSel.options].some(o => o.value == st.ch)) chSel.value = st.ch;
+    drawMats();
+  }
+  exSel.addEventListener("change", () => { fillModules(modSel, exSel.value); fillCh(); });
+  modSel.addEventListener("change", fillCh);
+  fillModules(modSel, exSel.value, st.mod);
+
+  async function drawMats(){
+    let items;
+    try{ items = await IDB.all(); }catch(e){ fill(matList, h("p", {class: "status err"}, "Dateispeicher nicht verfügbar: " + e.message)); return; }
+    const rel = items.filter(x => x.moduleId === modSel.value || (!x.moduleId && x.examId === exSel.value))
+      .sort((a, b) => Object.keys(KIND).indexOf(a.kind) - Object.keys(KIND).indexOf(b.kind) || a.name.localeCompare(b.name));
+    if(!rel.length){ fill(matList, h("p", {class: "muted"}, "Für dieses Modul ist noch kein Material gespeichert. Lad unten das Skript hoch.")); return; }
+    fill(matList, rel.map(x => h("div", {class: "mat"},
+      h("label", {class: "chip"}, h("input", {type: "checkbox", value: x.id, checked: true}),
+        h("span", {class: "tag", style: "margin:0"}, KIND[x.kind]), h("span", {class: "n"}, x.name),
+        h("span", {class: "muted"}, fmtSize(x.size) + (x.moduleId ? "" : " · ganze Klausur"))),
+      h("button", {class: "link", onclick: async () => { if(!confirm(`„${x.name}“ aus dem Speicher entfernen?`)) return; await IDB.del(x.id); drawMats(); }}, "Entfernen"))));
+  }
+  fillCh();
 
   function collect(){
-    const subjectId = picker.sel.value;
-    if(!subjectId) throw new Error("Bitte wähl ein Fach aus oder leg eins an.");
+    const e = exam(exSel.value), m = mod(modSel.value), ch = +chSel.value;
     const ty = types.filter(c => c.checked).map(c => c.value);
-    if(!ty.length) throw new Error("Wähl mindestens einen Fragetyp.");
-    if(!file.files.length && !notes.value.trim()) throw new Error("Lad eine Datei hoch oder füg Notizen ein.");
-    LS.set("lq_lastSubject", subjectId);
-    const existing = db.questions.filter(q => q.subjectId === subjectId).slice(-40).map(q => q.frage);
-    return {subjectId, ty, n: parseInt(count.value, 10), existing};
+    if(!ty.length) throw new Error("Wähl mindestens einen Aufgabentyp.");
+    const ids = [...matList.querySelectorAll("input:checked")].map(i => i.value);
+    if(!ids.length && !notes.value.trim()) throw new Error("Wähl Material aus (oder lad welches hoch) oder schreib Notizen.");
+    remember();
+    const existing = db.questions.filter(q => q.moduleId === m.id && (!ch || q.chapter === ch)).slice(-40).map(q => q.frage.slice(0, 160));
+    return {e, m, ch, ids, n: +count.value, types: ty, pages: pages.value.trim(), preferEx: preferEx.checked, existing};
   }
+  function label(o){ return o.ch ? chLabel(o.m, o.ch) : "Ganzes Modul"; }
 
   btn.addEventListener("click", async () => {
-    let c;
-    try{ c = collect(); }catch(e){ status.className = "status err"; status.textContent = e.message; return; }
-    btn.disabled = true;
-    status.className = "status";
-    status.replaceChildren(h("span", {class: "spinner"}), "Gemini liest das Material und baut dein Quiz. Das dauert meist 10 bis 40 Sekunden …");
+    let o;
+    try{ o = collect(); }catch(e){ status.className = "status err"; status.textContent = e.message; return; }
+    btn.disabled = true; status.className = "status";
+    status.replaceChildren(h("span", {class: "spinner"}), "Gemini liest das Material und erstellt die Aufgaben. Bei langen Skripten kann das bis zu einer Minute dauern …");
     try{
-      const f = await readFiles(file.files);
-      if(f.size > 15 * 1024 * 1024) throw new Error("Die Dateien sind zusammen größer als 15 MB. Teil das Skript auf oder lad nur die Folien der aktuellen Vorlesung hoch.");
-      const parts = [...f.parts];
-      const txt = [...f.texts, notes.value.trim() ? "Eigene Notizen:\n" + notes.value.trim() : ""].filter(Boolean).join("\n\n");
-      if(txt) parts.push({text: txt});
-      parts.push({text: buildPrompt(c.n, c.ty, subjName(c.subjectId), c.existing, false)});
-      const raw = await gemini(parts, QUIZ_SCHEMA, 0.7);
-      const qs = normalize(raw);
-      if(!qs.length) throw new Error("Gemini hat keine brauchbaren Fragen geliefert. Versuch es noch einmal.");
-      const source = f.names.length ? f.names.join(", ") : "Notizen";
-      const added = addQuestions(qs, c.subjectId, source);
-      startQuiz(added, c.subjectId);
-    }catch(e){
-      status.className = "status err";
-      status.textContent = e.message;
-    }finally{ btn.disabled = false; }
+      const all = await IDB.all();
+      const files = o.ids.map(id => all.find(x => x.id === id)).filter(Boolean);
+      const size = files.reduce((s, f) => s + f.size, 0);
+      if(size > 40 * 1048576) throw new Error(`Das ausgewählte Material ist ${fmtSize(size)} groß. Wähl für diesen Check weniger Dateien aus.`);
+      o.hasAlt = files.some(f => f.kind === "altklausur");
+      const parts = [];
+      files.forEach((f, i) => {
+        parts.push({text: `Datei ${i + 1} (${KIND_LONG[f.kind]}): ${f.name}`});
+        parts.push({inline_data: {mime_type: f.type || "application/pdf", data: b64(f.data)}});
+      });
+      if(notes.value.trim()) parts.push({text: "Eigene Notizen des Studenten:\n" + notes.value.trim()});
+      parts.push({text: buildPrompt(o, false)});
+      const qs = normalize(await gemini(parts, QUIZ_SCHEMA, 0.6));
+      if(!qs.length) throw new Error("Gemini hat keine brauchbaren Aufgaben geliefert. Versuch es noch einmal.");
+      const added = addQuestions(qs, o.e.id, o.m.id, o.ch, files.map(f => f.name).join(", ") || "Notizen");
+      startSession({mode: "kapitel", examId: o.e.id, moduleId: o.m.id, from: o.ch, to: o.ch}, added);
+    }catch(e){ status.className = "status err"; status.textContent = e.message; }
+    finally{ btn.disabled = false; }
   });
 
+  // Ohne API
   const pasteArea = h("textarea", {placeholder: "Hier die JSON-Antwort aus der Gemini-App einfügen"});
   const pasteStatus = h("div", {class: "status"});
   const copyBtn = h("button", {class: "btn secondary", onclick: async () => {
-    let c;
-    try{ c = collect(); }catch(e){ pasteStatus.className = "status err"; pasteStatus.textContent = e.message; return; }
-    const f = await readFiles([...file.files].filter(x => !/\.pdf$/i.test(x.name)));
-    const hasPdf = [...file.files].some(x => /\.pdf$/i.test(x.name));
-    let p = buildPrompt(c.n, c.ty, subjName(c.subjectId), c.existing, true);
-    const txt = [...f.texts, notes.value.trim() ? "Eigene Notizen:\n" + notes.value.trim() : ""].filter(Boolean).join("\n\n");
-    if(txt) p += "\n\nVorlesungsmaterial:\n" + txt;
-    if(hasPdf) p += "\n\nDas Vorlesungsmaterial steht außerdem in der angehängten PDF-Datei.";
-    try{
-      await navigator.clipboard.writeText(p);
-      pasteStatus.className = "status";
-      pasteStatus.textContent = hasPdf
-        ? "Prompt kopiert. Öffne die Gemini-App, häng die PDF an, füg den Prompt ein und kopier die Antwort hierher."
-        : "Prompt kopiert. Füg ihn in der Gemini-App ein und kopier die Antwort hierher.";
-    }catch(e){
-      pasteArea.value = p;
-      pasteStatus.className = "status";
-      pasteStatus.textContent = "Kopieren ging nicht automatisch. Der Prompt steht jetzt im Feld unten, kopier ihn von dort.";
-    }
+    let o;
+    try{ o = collect(); }catch(e){ pasteStatus.className = "status err"; pasteStatus.textContent = e.message; return; }
+    const all = await IDB.all().catch(() => []);
+    const files = o.ids.map(id => all.find(x => x.id === id)).filter(Boolean);
+    o.hasAlt = files.some(f => f.kind === "altklausur");
+    let p = buildPrompt(o, true);
+    if(files.length) p += "\n\nAngehängte Dateien:\n" + files.map((f, i) => `Datei ${i + 1} (${KIND_LONG[f.kind]}): ${f.name}`).join("\n");
+    if(notes.value.trim()) p += "\n\nEigene Notizen des Studenten:\n" + notes.value.trim();
+    const hint = files.length ? `Prompt kopiert. Öffne die Gemini-App, häng ${files.map(f => f.name).join(", ")} an, füg den Prompt ein und kopier die Antwort hierher.` : "Prompt kopiert. Füg ihn in der Gemini-App ein und kopier die Antwort hierher.";
+    try{ await navigator.clipboard.writeText(p); pasteStatus.className = "status"; pasteStatus.textContent = hint; }
+    catch(e){ pasteArea.value = p; pasteStatus.className = "status"; pasteStatus.textContent = "Kopieren ging nicht automatisch. Der Prompt steht jetzt im Feld unten."; }
   }}, "Prompt kopieren");
   const importBtn = h("button", {class: "btn", onclick: () => {
     try{
-      const subjectId = picker.sel.value;
-      if(!subjectId) throw new Error("Bitte wähl zuerst ein Fach aus.");
+      const e = exam(exSel.value), m = mod(modSel.value), ch = +chSel.value;
       const qs = normalize(parseJSON(pasteArea.value));
-      if(!qs.length) throw new Error("Im eingefügten Text habe ich keine gültigen Fragen gefunden.");
-      const added = addQuestions(qs, subjectId, "Gemini-App");
-      startQuiz(added, subjectId);
+      if(!qs.length) throw new Error("Im eingefügten Text habe ich keine gültigen Aufgaben gefunden.");
+      remember();
+      const added = addQuestions(qs, e.id, m.id, ch, "Gemini-App");
+      startSession({mode: "kapitel", examId: e.id, moduleId: m.id, from: ch, to: ch}, added);
     }catch(e){ pasteStatus.className = "status err"; pasteStatus.textContent = e.message; }
-  }}, "Fragen übernehmen");
+  }}, "Aufgaben übernehmen");
 
   main.append(h("div", {class: "card"},
-    h("h2", null, "Neues Quiz aus Vorlesungsinhalten"),
-    h("label", {class: "field"}, "Fach"), picker.el,
-    h("label", {class: "field"}, "Folien (PDF) oder Textdateien"), file,
+    h("h2", null, "Kapitel-Check"),
+    h("p", {class: "muted"}, "Direkt nach dem Lernen: neue Aufgaben zu genau dem Kapitel erzeugen und sofort beantworten. Alte Kapitel testest du unter „Testen“."),
+    h("label", {class: "field"}, "Klausur"), exSel,
+    h("label", {class: "field"}, "Modul"), modSel,
+    h("label", {class: "field"}, "Kapitel"), chSel,
+    h("label", {class: "field"}, "Seiten im Skript (optional)"), pages,
+    h("label", {class: "field"}, "Material"), matList,
+    h("details", {class: "sub"},
+      h("summary", null, "Datei hinzufügen (Skript, Übungen, Altklausur)"),
+      h("p", {class: "muted", style: "margin-top:8px"}, "Dateien werden in diesem Browser gespeichert. Die Altklausur am besten „für die ganze Klausur“ speichern, dann nutzt Gemini sie bei jedem Modul als Vorlage."),
+      fileInp, h("label", {class: "field"}, "Art"), kindSel, h("label", {class: "field"}, "Gilt für"), scopeSel,
+      h("div", {class: "actions"}, addBtn), upStatus),
     h("label", {class: "field"}, "Notizen"), notes,
-    h("label", {class: "field"}, "Anzahl Fragen: ", countLbl), count,
-    h("label", {class: "field"}, "Fragetypen"),
+    h("label", {class: "field"}, "Anzahl Aufgaben: ", countLbl), count,
+    h("label", {class: "field"}, "Aufgabentypen"),
     h("div", {class: "chips"}, types.map(c => h("label", {class: "chip"}, c, TYPE_LABEL[c.value]))),
-    h("div", {class: "actions"}, btn), status
-  ));
-  main.append(h("div", {class: "card"},
-    h("details", null,
-      h("summary", null, "Ohne API über die Gemini-App"),
-      h("p", {class: "muted", style: "margin-top:10px"}, "Falls das API-Limit erreicht ist: Fach, Dateien und Fragetypen oben auswählen, Prompt kopieren, in der Gemini-App ausführen und die Antwort hier einfügen."),
-      h("div", {class: "actions"}, copyBtn),
-      h("label", {class: "field"}, "Antwort aus Gemini"), pasteArea,
-      h("div", {class: "actions"}, importBtn), pasteStatus)
-  ));
+    h("label", {class: "chip", style: "margin-top:10px"}, preferEx, "Übungs- und Beispielaufgaben aus dem Material bevorzugen"),
+    h("div", {class: "actions"}, btn), status));
+  main.append(h("div", {class: "card"}, h("details", null,
+    h("summary", null, "Ohne API über die Gemini-App"),
+    h("p", {class: "muted", style: "margin-top:10px"}, "Falls das Limit erreicht ist: Auswahl oben treffen, Prompt kopieren, in der Gemini-App mit den Dateien ausführen und die Antwort hier einfügen."),
+    h("div", {class: "actions"}, copyBtn),
+    h("label", {class: "field"}, "Antwort aus Gemini"), pasteArea,
+    h("div", {class: "actions"}, importBtn), pasteStatus)));
 }
 
-/* ---------- Quiz ---------- */
-function startQuiz(questions, subjectId){
-  if(!questions.length){ alert("Keine Fragen fällig."); return; }
-  session = {
-    subjectId,
-    items: questions.map(q => ({q, order: q.typ === "offen" ? null : shuffle(q.optionen.map((_, i) => i)), done: false, correct: null, grade: null})),
-    i: 0
-  };
+/* ===================== Testen ===================== */
+function renderTest(main, opts){
+  const st = LS.json("lq2_test", {});
+  let mode = opts.mode || st.mode || "abschnitt";
+  const body = h("div");
+  const seg = h("div", {class: "seg"});
+  const modes = [["abschnitt", "Abschnittstest"], ["probe", "Probeklausur"], ["wdh", "Wiederholung"]];
+  function drawSeg(){ fill(seg, modes.map(([k, l]) => h("button", {class: mode === k ? "on" : "", onclick: () => { mode = k; drawSeg(); draw(); }}, l))); }
+  function remember(patch){ LS.set("lq2_test", JSON.stringify(Object.assign(LS.json("lq2_test", {}), {mode}, patch))); }
+
+  function draw(){
+    remember({});
+    if(mode === "abschnitt") drawSection();
+    else if(mode === "probe") drawProbe();
+    else drawRepeat();
+  }
+
+  function drawSection(){
+    const s = LS.json("lq2_test", {});
+    const exSel = examSelect(s.exam);
+    const modSel = h("select");
+    const fromSel = h("select"), toSel = h("select");
+    const count = h("input", {type: "range", min: 5, max: 30, value: s.n || 10, style: "width:100%"});
+    const countLbl = h("span", null, count.value);
+    const tyChecks = ["single", "multi", "offen", "rechnung"].map(t => h("input", {type: "checkbox", value: t, checked: true}));
+    const onlyImp = h("input", {type: "checkbox"});
+    const info = h("p", {class: "muted"});
+    const chRow = h("div", {class: "row"}, h("div", {class: "grow"}, h("label", {class: "field"}, "Von"), fromSel), h("div", {class: "grow"}, h("label", {class: "field"}, "Bis"), toSel));
+    const start = h("button", {class: "btn"}, "Test starten");
+    function fillCh(){
+      const m = mod(modSel.value);
+      chRow.style.display = m.chapters.length ? "" : "none";
+      const opts = () => m.chapters.map((c, i) => h("option", {value: i + 1}, chLabel(m, i + 1)));
+      fill(fromSel, opts()); fill(toSel, opts());
+      if(m.chapters.length){
+        fromSel.value = s.mod === m.id && s.from ? s.from : 1;
+        toSel.value = s.mod === m.id && s.to ? s.to : m.chapters.length;
+      }
+      update();
+    }
+    function cands(){
+      const m = mod(modSel.value);
+      let f = +fromSel.value || 0, t = +toSel.value || 0;
+      if(f > t) [f, t] = [t, f];
+      const full = !m.chapters.length || (f === 1 && t === m.chapters.length);
+      const ty = tyChecks.filter(c => c.checked).map(c => c.value);
+      return {m, f, t, list: db.questions.filter(q => q.moduleId === m.id && ty.includes(q.typ) && (!onlyImp.checked || q.wichtig) &&
+        (!m.chapters.length || (q.chapter ? q.chapter >= f && q.chapter <= t : full)))};
+    }
+    function update(){
+      countLbl.textContent = count.value;
+      const c = cands();
+      const weak = c.list.filter(q => q.seen && q.lastScore < 1).length, fresh = c.list.filter(q => !q.seen).length;
+      info.textContent = c.list.length
+        ? `${c.list.length} passende Aufgaben im Pool, davon ${weak} zuletzt falsch und ${fresh} noch nie beantwortet. Die kommen bevorzugt dran.`
+        : "Zu dieser Auswahl gibt es noch keine Aufgaben. Mach zuerst einen Kapitel-Check.";
+      start.disabled = !c.list.length;
+    }
+    exSel.addEventListener("change", () => { fillModules(modSel, exSel.value); fillCh(); });
+    modSel.addEventListener("change", fillCh);
+    [fromSel, toSel, onlyImp, ...tyChecks].forEach(x => x.addEventListener("change", update));
+    count.addEventListener("input", update);
+    fillModules(modSel, exSel.value, s.mod);
+    fillCh();
+    start.addEventListener("click", () => {
+      const c = cands();
+      remember({exam: exSel.value, mod: c.m.id, from: c.f, to: c.t, n: +count.value});
+      startSession({mode: "abschnitt", examId: exSel.value, moduleId: c.m.id, from: c.m.chapters.length ? c.f : 0, to: c.m.chapters.length ? c.t : 0}, pick(c.list, +count.value));
+    });
+    fill(body, h("div", {class: "card"},
+      h("h2", null, "Abschnittstest"),
+      h("p", {class: "muted"}, "Mehrere Kapitel eines Moduls gemischt abfragen, aus den Aufgaben, die du schon hast. Gleichmäßig über die Kapitel verteilt, Schwachstellen zuerst."),
+      h("label", {class: "field"}, "Klausur"), exSel,
+      h("label", {class: "field"}, "Modul"), modSel,
+      chRow,
+      h("label", {class: "field"}, "Anzahl Aufgaben: ", countLbl), count,
+      h("label", {class: "field"}, "Aufgabentypen"),
+      h("div", {class: "chips"}, tyChecks.map(c => h("label", {class: "chip"}, c, TYPE_LABEL[c.value])), h("label", {class: "chip"}, onlyImp, "nur ★ wichtige")),
+      h("div", {style: "margin-top:12px"}, info),
+      h("div", {class: "actions"}, start)));
+  }
+
+  function drawProbe(){
+    const s = LS.json("lq2_test", {});
+    const exSel = examSelect(opts.exam || s.exam);
+    const count = h("input", {type: "range", min: 10, max: 60, step: 5, value: s.pn || 20, style: "width:100%"});
+    const countLbl = h("span", null, count.value);
+    const table = h("div");
+    const start = h("button", {class: "btn"}, "Probeklausur starten");
+    function update(){
+      countLbl.textContent = count.value;
+      const plan = examPlan(exSel.value, +count.value);
+      const total = plan.reduce((x, r) => x + r.take, 0);
+      start.disabled = !total;
+      const missing = plan.filter(r => r.take < Math.round(r.ideal));
+      fill(table, h("table", null,
+        h("tr", null, h("th", null, "Modul"), h("th", {class: "num"}, "Gewicht"), h("th", {class: "num"}, "im Pool"), h("th", {class: "num"}, "im Test")),
+        plan.map(r => h("tr", null, h("td", null, shortName(r.m)), h("td", {class: "num"}, fmtW(r.m.weight) + " %"), h("td", {class: "num"}, r.qs.length),
+          h("td", {class: "num " + (r.take < Math.round(r.ideal) ? "low" : "")}, r.take)))),
+        h("p", {class: "muted", style: "margin-top:8px"}, total ? `${total} Aufgaben. Am Ende rechne ich dein Ergebnis auf 120 Punkte hoch.` : "Noch keine Aufgaben für diese Klausur vorhanden."),
+        missing.length && total ? h("p", {class: "status err"}, `Zu wenig Aufgaben in: ${missing.map(r => shortName(r.m)).join(", ")}. Die Gewichtung stimmt dann nicht ganz, mach dafür noch Kapitel-Checks.`) : null);
+    }
+    exSel.addEventListener("change", update);
+    count.addEventListener("input", update);
+    start.addEventListener("click", () => {
+      remember({exam: exSel.value, pn: +count.value});
+      const plan = examPlan(exSel.value, +count.value);
+      const qs = shuffle(plan.flatMap(r => pick(r.qs, r.take)));
+      startSession({mode: "probe", examId: exSel.value}, qs);
+    });
+    update();
+    fill(body, h("div", {class: "card"},
+      h("h2", null, "Probeklausur"),
+      h("p", {class: "muted"}, "Aufgaben aus allen Modulen, verteilt nach ihrem Anteil an der Klausur."),
+      h("label", {class: "field"}, "Klausur"), exSel,
+      h("label", {class: "field"}, "Anzahl Aufgaben: ", countLbl), count,
+      h("div", {style: "margin-top:12px"}, table),
+      h("div", {class: "actions"}, start)));
+  }
+
+  function drawRepeat(){
+    const s = LS.json("lq2_test", {});
+    const exSel = examSelect(s.rexam != null ? s.rexam : "", "Alle Klausuren");
+    const info = h("p", {class: "muted"});
+    const start = h("button", {class: "btn"}, "Wiederholung starten");
+    function update(){
+      const d = dueQuestions(exSel.value || null);
+      info.textContent = d.length ? `${d.length} Aufgaben sind fällig. Es kommen bis zu ${getDaily()} dran, zuletzt falsche zuerst.` : "Gerade ist nichts fällig.";
+      start.disabled = !d.length;
+    }
+    exSel.addEventListener("change", update);
+    start.addEventListener("click", () => {
+      remember({rexam: exSel.value});
+      startSession({mode: "wdh", examId: exSel.value || null}, dueQuestions(exSel.value || null).slice(0, getDaily()));
+    });
+    update();
+    fill(body, h("div", {class: "card"},
+      h("h2", null, "Wiederholung"),
+      h("p", {class: "muted"}, "Spaced Repetition: Falsches kommt am nächsten Tag wieder, Richtiges nach 2, 4, 7, 14 und 30 Tagen."),
+      h("label", {class: "field"}, "Klausur"), exSel, h("div", {style: "margin-top:12px"}, info), h("div", {class: "actions"}, start)));
+  }
+
+  main.append(seg, body);
+  drawSeg(); draw();
+}
+
+/* ===================== Test-Ablauf ===================== */
+function startSession(meta, questions){
+  if(!questions.length){ alert("Dazu gibt es gerade keine Aufgaben."); return; }
+  session = Object.assign({items: questions.map(q => ({q, order: q.typ === "single" || q.typ === "multi" ? shuffle(q.optionen.map((_, i) => i)) : null, done: false, score: null})), i: 0, started: new Date().toISOString()}, meta);
   view = "quiz";
   document.querySelectorAll("#nav button").forEach(b => b.classList.remove("active"));
+  renderQuiz();
+}
+function record(item, score){ item.done = true; item.score = score; applyResult(item.q, score); }
+function next(){ session.i++; renderQuiz(); window.scrollTo(0, 0); }
+function advance(item, score){ record(item, score); next(); }
+function nextLabel(){ return session.i + 1 < session.items.length ? "Weiter" : "Auswertung"; }
+function nextBtn(){ return h("button", {class: "btn", onclick: next}, nextLabel()); }
+function selfGrade(item){
+  return h("div", null, h("p", null, "Wie war deine Antwort?"), h("div", {class: "actions"},
+    h("button", {class: "btn", onclick: () => advance(item, 1)}, "Richtig"),
+    h("button", {class: "btn secondary", onclick: () => advance(item, 0.5)}, "Teilweise"),
+    h("button", {class: "btn secondary", onclick: () => advance(item, 0)}, "Falsch")));
+}
+function whyBox(q){
+  return q.erklaerung ? h("div", {class: "feedback info"}, h("b", null, "Warum? "), q.erklaerung) : null;
+}
+function solution(q){
+  if(q.typ === "rechnung") return h("div", null,
+    h("div", {class: "feedback warn"}, h("b", null, "Ergebnis: "), `${fmtNum(q.ergebnis)} ${q.einheit || ""}`,
+      q.loesungsweg.length ? h("ol", {class: "steps"}, q.loesungsweg.map(s => h("li", null, s.replace(/^\s*\d+[.)]\s*/, "")))) : null),
+    whyBox(q), q.quelle ? h("p", {class: "muted"}, "Fundstelle: " + q.quelle) : null);
+  if(q.typ === "offen") return h("div", null,
+    h("div", {class: "feedback warn"}, h("b", null, "Musterantwort: "), q.musterantwort || "–"),
+    q.erklaerung && q.erklaerung !== q.musterantwort ? whyBox(q) : null, q.quelle ? h("p", {class: "muted"}, "Fundstelle: " + q.quelle) : null);
+  return h("div", null, whyBox(q), q.quelle ? h("p", {class: "muted"}, "Fundstelle: " + q.quelle) : null);
+}
+function renderQuiz(){
   const main = document.getElementById("main");
-  main.replaceChildren();
-  renderQuiz(main);
-  window.scrollTo(0, 0);
-}
-function record(item, correct, grade){
-  item.done = true; item.correct = correct; item.grade = grade || null;
-  applyResult(item.q, correct);
-}
-function renderQuiz(main){
   main.replaceChildren();
   const s = session;
   if(!s) return go("home");
   if(s.i >= s.items.length) return renderSummary(main);
-  const item = s.items[s.i], q = item.q;
+  const item = s.items[s.i], q = item.q, m = mod(q.moduleId);
+  const doneN = s.items.filter(x => x.done).length;
   const card = h("div", {class: "card"});
   main.append(
-    h("div", {class: "row", style: "justify-content:space-between;margin-bottom:8px"},
-      h("span", {class: "muted"}, `Frage ${s.i + 1} von ${s.items.length}`),
+    h("div", {class: "between", style: "margin-bottom:8px"},
+      h("span", {class: "muted"}, `${MODE[s.mode]} · Aufgabe ${s.i + 1} von ${s.items.length}` + (doneN ? ` · bisher ${pctTxt(s.items.reduce((a, x) => a + (x.score || 0), 0) / doneN)}` : "")),
       h("button", {class: "link", onclick: () => go("home")}, "Beenden")),
-    h("div", {class: "progress"}, h("div", {style: `width:${(s.i / s.items.length) * 100}%`})),
+    h("div", {class: "progress", style: "margin-bottom:14px"}, h("div", {style: `width:${(s.i / s.items.length) * 100}%`})),
     card);
-  card.append(
-    h("div", null, h("span", {class: "tag"}, subjName(q.subjectId)), h("span", {class: "tag"}, TYPE_LABEL[q.typ]),
-      q.seen && q.box === 1 ? h("span", {class: "tag"}, "Wiederholung") : null),
+  put(card,
+    h("div", null,
+      h("span", {class: "tag"}, shortName(m)),
+      q.chapter ? h("span", {class: "tag"}, chLabel(m, q.chapter)) : null,
+      h("span", {class: "tag"}, TYPE_LABEL[q.typ]),
+      q.wichtig ? h("span", {class: "tag star"}, "★ wichtig") : null,
+      q.seen && q.lastScore < 1 ? h("span", {class: "tag"}, "zuletzt falsch") : null),
     h("div", {class: "question"}, q.frage));
-  const next = h("button", {class: "btn", onclick: () => { s.i++; renderQuiz(main); window.scrollTo(0, 0); }},
-    s.i + 1 < s.items.length ? "Weiter" : "Auswertung");
+
+  if(q.typ === "rechnung"){
+    const inp = h("input", {type: "text", inputmode: "decimal", placeholder: "Dein Endergebnis" + (q.einheit ? ` (${q.einheit})` : "") + ", oder leer lassen und auf Papier rechnen"});
+    const hintBox = h("div"), out = h("div");
+    const hint = q.loesungsweg.length > 1 ? h("button", {class: "btn secondary"}, "Tipp: ersten Schritt zeigen") : null;
+    const submit = h("button", {class: "btn"}, "Lösung prüfen");
+    if(hint) hint.addEventListener("click", () => { fill(hintBox, h("div", {class: "feedback info"}, h("b", null, "Schritt 1: "), q.loesungsweg[0].replace(/^\s*\d+[.)]\s*/, ""))); hint.remove(); });
+    const check = () => {
+      inp.disabled = true; submit.remove(); if(hint) hint.remove();
+      const raw = inp.value.trim(), v = parseNum(raw);
+      if(!raw || !Number.isFinite(v)) return fill(out, solution(q), selfGrade(item));
+      const ok = Math.abs(v - q.ergebnis) <= tol(q.ergebnis);
+      fill(out,
+        h("div", {class: "feedback " + (ok ? "ok" : "bad")}, h("b", null, ok ? "Richtig. " : "Nicht ganz. "), `Deine Eingabe: ${fmtNum(v)}` + (ok ? "" : `, richtig ist ${fmtNum(q.ergebnis)} ${q.einheit || ""}`)),
+        solution(q),
+        h("div", {class: "actions"},
+          h("button", {class: "btn", onclick: () => advance(item, ok ? 1 : 0)}, nextLabel()),
+          ok ? null : h("button", {class: "btn secondary", onclick: () => advance(item, 0.5)}, "Weg stimmte, nur verrechnet"),
+          ok ? null : h("button", {class: "btn secondary", onclick: () => advance(item, 1)}, "War nur Rundung")));
+    };
+    submit.addEventListener("click", check);
+    inp.addEventListener("keydown", e => { if(e.key === "Enter") check(); });
+    put(card, inp, hintBox, h("div", {class: "actions"}, submit, hint), out);
+    return;
+  }
 
   if(q.typ === "offen"){
     const ta = h("textarea", {placeholder: "Deine Antwort in eigenen Worten"});
     const out = h("div");
     const submit = h("button", {class: "btn"}, "Antwort abgeben");
-    const showSolution = () => put(out, 
-      h("div", {class: "feedback warn"}, h("b", null, "Musterantwort: "), q.musterantwort || "–"),
-      q.erklaerung && q.erklaerung !== q.musterantwort ? h("p", {class: "muted"}, q.erklaerung) : null);
-    const selfGrade = () => {
-      showSolution();
-      out.append(h("p", null, "Wie war deine Antwort?"), h("div", {class: "actions"},
-        h("button", {class: "btn", onclick: () => { record(item, true, "richtig"); s.i++; renderQuiz(main); }}, "Hatte ich richtig"),
-        h("button", {class: "btn secondary", onclick: () => { record(item, false, "falsch"); s.i++; renderQuiz(main); }}, "Teilweise oder falsch")));
-    };
     submit.addEventListener("click", async () => {
       submit.disabled = true; ta.disabled = true;
-      if(!getKey() || !ta.value.trim()){ submit.remove(); return selfGrade(); }
-      out.replaceChildren(h("div", {class: "status"}, h("span", {class: "spinner"}), "Gemini bewertet deine Antwort …"));
+      if(!getKey() || !ta.value.trim()){ submit.remove(); return fill(out, solution(q), selfGrade(item)); }
+      fill(out, h("div", {class: "status"}, h("span", {class: "spinner"}), "Gemini bewertet deine Antwort …"));
       try{
-        const prompt = `Bewerte die Antwort eines Studierenden auf eine Lernkontrollfrage.
+        const prompt = `Bewerte die Antwort eines Studierenden auf eine Klausur-Übungsfrage.
 
 Frage: ${q.frage}
 Musterantwort und Kernpunkte: ${q.musterantwort}
 Antwort des Studierenden: ${ta.value.trim()}
 
 Bewerte den Inhalt, nicht Formulierung oder Rechtschreibung. „richtig“: alle wesentlichen Kernpunkte sind sinngemäß enthalten. „teilweise“: ein Teil fehlt oder ist ungenau. „falsch“: der Kern ist verfehlt.
-„feedback“: ein bis drei Sätze auf Deutsch, direkt an den Studierenden in der Du-Form. Sag konkret, was gut war und was fehlt.`;
+„feedback“: ein bis drei Sätze auf Deutsch in der Du-Form. Sag konkret, was gut war und was fehlt.`;
         const g = await gemini([{text: prompt}], GRADE_SCHEMA, 0.2);
         const b = ["richtig", "teilweise", "falsch"].includes(g.bewertung) ? g.bewertung : "falsch";
-        record(item, b === "richtig", b);
-        fill(out, 
+        record(item, b === "richtig" ? 1 : b === "teilweise" ? 0.5 : 0);
+        submit.remove();
+        fill(out,
           h("div", {class: "feedback " + (b === "richtig" ? "ok" : b === "teilweise" ? "warn" : "bad")},
             h("b", null, b === "richtig" ? "Richtig. " : b === "teilweise" ? "Teilweise richtig. " : "Leider nicht richtig. "), g.feedback || ""),
-          h("p", {class: "muted"}, h("b", null, "Musterantwort: "), q.musterantwort),
-          b !== "richtig" ? h("p", {class: "muted"}, "Die Frage kommt morgen wieder.") : null,
-          h("div", {class: "actions"}, next));
-        submit.remove();
+          solution(q), h("div", {class: "actions"}, nextBtn()));
       }catch(e){
-        out.replaceChildren(h("div", {class: "status err"}, e.message + " Bewerte dich diesmal selbst:"));
         submit.remove();
-        selfGrade();
+        fill(out, h("div", {class: "status err"}, e.message + " Bewerte dich diesmal selbst:"), solution(q), selfGrade(item));
       }
     });
-    card.append(ta, h("div", {class: "actions"}, submit), out);
+    put(card, ta, h("div", {class: "actions"}, submit), out);
     return;
   }
 
@@ -584,132 +1019,294 @@ Bewerte den Inhalt, nicht Formulierung oder Rechtschreibung. „richtig“: alle
   const check = h("button", {class: "btn"}, "Prüfen");
   check.addEventListener("click", () => {
     const chosen = inputs.filter(i => i.checked).map(i => Number(i.value));
-    if(!chosen.length){ out.replaceChildren(h("div", {class: "status err"}, "Wähl zuerst eine Antwort.")); return; }
+    if(!chosen.length){ fill(out, h("div", {class: "status err"}, "Wähl zuerst eine Antwort.")); return; }
     const right = new Set(q.richtig);
     const correct = chosen.length === right.size && chosen.every(x => right.has(x));
     inputs.forEach((inp, j) => {
       inp.disabled = true;
-      const idx = item.order[j];
-      if(right.has(idx)) opts[j].classList.add("ok");
+      if(right.has(item.order[j])) opts[j].classList.add("ok");
       else if(inp.checked) opts[j].classList.add("bad");
     });
-    record(item, correct);
+    record(item, correct ? 1 : 0);
     check.remove();
-    fill(out, 
-      h("div", {class: "feedback " + (correct ? "ok" : "bad")},
-        h("b", null, correct ? "Richtig. " : "Leider falsch. "), q.erklaerung || ""),
-      !correct ? h("p", {class: "muted"}, "Die Frage kommt morgen wieder.") : null,
-      h("div", {class: "actions"}, next));
+    fill(out, h("div", {class: "feedback " + (correct ? "ok" : "bad")}, h("b", null, correct ? "Richtig." : "Leider falsch.")), solution(q), h("div", {class: "actions"}, nextBtn()));
   });
-  put(card, 
-    multi ? h("p", {class: "muted"}, "Eine oder mehrere Antworten sind richtig.") : null,
-    opts, h("div", {class: "actions"}, check), out);
+  put(card, multi ? h("p", {class: "muted"}, "Eine oder mehrere Antworten sind richtig.") : null, opts, h("div", {class: "actions"}, check), out);
 }
 function finishSession(aborted){
   const s = session;
   session = null;
-  if(!s) return;
+  if(!s) return null;
   const done = s.items.filter(x => x.done);
-  if(done.length){
-    db.history.push({date: today(), subjectId: s.subjectId, total: done.length, correct: done.filter(x => x.correct).length});
-    save();
-  }
+  if(!done.length) return null;
+  const rec = {id: uid(), at: new Date().toISOString(), date: today(), mode: s.mode, examId: s.examId || null, moduleId: s.moduleId || null,
+    from: s.from || 0, to: s.to || 0, source: s.source || null, planned: s.items.length, aborted: !!aborted,
+    items: done.map(x => ({qid: x.q.id, moduleId: x.q.moduleId, chapter: x.q.chapter, s: x.score}))};
+  db.tests.push(rec);
+  save();
+  return rec;
+}
+function previousOf(t){
+  if(t.mode === "wdh" || t.mode === "fehler") return null;
+  const k = testKey(t);
+  const list = db.tests.filter(x => x.id !== t.id && testKey(x) === k && x.at < t.at);
+  return list.length ? list[list.length - 1] : null;
+}
+function deltaEl(t){
+  const p = previousOf(t);
+  if(!p) return null;
+  const d = Math.round((testPct(t) - testPct(p)) * 100);
+  return h("span", {class: d > 0 ? "good" : d < 0 ? "low" : "muted", style: "font-size:14px;font-weight:600"},
+    d > 0 ? `▲ +${d} Pkt.` : d < 0 ? `▼ ${d} Pkt.` : "± 0", h("span", {class: "muted", style: "font-weight:400"}, ` ggü. ${fmtDT(p.at)} (${pctTxt(testPct(p))})`));
+}
+function moduleBreakdown(t){
+  const ids = [...new Set(t.items.map(x => x.moduleId))];
+  if(ids.length < 2) return null;
+  return h("table", {style: "margin-top:10px"},
+    h("tr", null, h("th", null, "Modul"), h("th", {class: "num"}, "Aufgaben"), h("th", {class: "num"}, "Ergebnis")),
+    ids.map(id => { const p = testPct(t, id); const n = t.items.filter(x => x.moduleId === id).length;
+      return h("tr", null, h("td", null, shortName(mod(id))), h("td", {class: "num"}, n), h("td", {class: "num"}, h("span", {class: "pill " + lvl(p)}, pctTxt(p)))); }));
+}
+function practiceWrong(t){
+  const ids = new Set(t.items.filter(x => x.s < 1).map(x => x.qid));
+  const qs = db.questions.filter(q => ids.has(q.id));
+  startSession({mode: "fehler", examId: t.examId, source: `${MODE[t.mode]} vom ${fmtDT(t.at)}`}, shuffle(qs));
 }
 function renderSummary(main){
-  const s = session;
-  const done = s.items.filter(x => x.done);
-  const right = done.filter(x => x.correct).length;
-  finishSession(false);
-  const wrong = done.filter(x => !x.correct);
+  const items = session.items.filter(x => x.done);
+  const rec = finishSession(false);
+  if(!rec){ go("home"); return; }
+  const p = testPct(rec);
+  const wrong = items.filter(x => x.score < 1);
   main.append(h("div", {class: "card"},
-    h("h2", null, `${right} von ${done.length} richtig`),
-    h("p", null, right === done.length ? "Stark. Alles saß." : "Die falschen Fragen kommen morgen wieder, bis sie sitzen."),
-    wrong.length ? h("div", null, h("h3", null, "Nochmal anschauen"),
-      wrong.map(x => h("div", {class: "qitem"}, h("div", null,
-        h("div", null, x.q.frage),
-        h("div", {class: "muted"}, x.q.typ === "offen" ? x.q.musterantwort : x.q.richtig.map(i => x.q.optionen[i]).join(" · ")))))) : null,
-    h("div", {class: "actions"}, h("button", {class: "btn", onclick: () => go("home")}, "Zur Übersicht"))));
+    h("div", {class: "muted"}, `${MODE[rec.mode]} · ${scopeLabel(rec)}`),
+    h("div", {class: "big " + lvl(p), style: "margin:6px 0"}, pctTxt(p)),
+    h("p", null, `${fmtNum(items.reduce((a, x) => a + x.score, 0))} von ${items.length} Aufgaben richtig` + (rec.mode === "probe" ? ` · hochgerechnet etwa ${Math.round(p * 120)} von 120 Punkten` : "")),
+    deltaEl(rec),
+    moduleBreakdown(rec),
+    wrong.length ? h("div", {style: "margin-top:14px"}, h("h3", null, "Nochmal anschauen"),
+      h("div", {class: "list"}, wrong.map(x => h("div", {class: "item"},
+        h("div", null, (x.score === 0.5 ? "½ " : "✗ ") + x.q.frage.slice(0, 220)),
+        h("details", null, h("summary", {class: "muted", style: "font-weight:400"}, "Lösung"), solutionText(x.q)))))) : h("p", null, "Alles richtig. Stark."),
+    h("div", {class: "actions"},
+      wrong.length ? h("button", {class: "btn", onclick: () => practiceWrong(rec)}, "Fehler direkt nochmal üben") : null,
+      h("button", {class: "btn secondary", onclick: () => go("history")}, "Zum Verlauf"),
+      h("button", {class: "btn secondary", onclick: () => go("home")}, "Übersicht"))));
+}
+function solutionText(q){
+  if(q.typ === "single" || q.typ === "multi") return h("div", null, h("div", {class: "feedback ok"}, q.richtig.map(i => q.optionen[i]).join("\n")), whyBox(q));
+  return solution(q);
 }
 
-/* ---------- Ansicht: Fragen ---------- */
-function renderPool(main){
-  const sel = h("select", null, h("option", {value: ""}, "Alle Fächer"),
-    db.subjects.map(s => h("option", {value: s.id}, s.name)));
-  sel.value = LS.get("lq_poolFilter", "");
-  const list = h("div");
-  const delSubj = h("button", {class: "btn danger"}, "Fach löschen");
-  function draw(){
-    LS.set("lq_poolFilter", sel.value);
-    delSubj.style.display = sel.value ? "" : "none";
-    const qs = db.questions.filter(q => !sel.value || q.subjectId === sel.value).slice().reverse();
-    list.replaceChildren(qs.length ? "" : h("p", {class: "muted"}, "Noch keine Fragen."));
-    for(const q of qs){
-      list.append(h("div", {class: "qitem"},
-        h("div", null,
-          h("div", null, q.frage),
-          h("div", {class: "muted"}, `${TYPE_LABEL[q.typ]} · ${subjName(q.subjectId)} · Stufe ${q.box || 0} · nächste Abfrage ${fmtDate(q.due)}`
-            + (q.seen ? ` · ${q.right || 0}× richtig, ${q.wrong || 0}× falsch` : " · neu"))),
-        h("button", {class: "link", onclick: () => {
-          if(!confirm("Diese Frage löschen?")) return;
-          db.questions = db.questions.filter(x => x.id !== q.id); save(); draw();
-        }}, "Löschen")));
-    }
-  }
-  delSubj.addEventListener("click", () => {
-    const id = sel.value, n = db.questions.filter(q => q.subjectId === id).length;
-    if(!confirm(`Fach „${subjName(id)}“ mit ${n} Fragen löschen?`)) return;
-    db.subjects = db.subjects.filter(s => s.id !== id);
-    db.questions = db.questions.filter(q => q.subjectId !== id);
-    save(); sel.querySelector(`option[value="${id}"]`).remove(); sel.value = ""; draw();
+/* ===================== Verlauf ===================== */
+function testRow(t, expandable){
+  const p = testPct(t);
+  const head = h("div", {class: "between"},
+    h("div", null,
+      h("div", null, h("b", null, MODE[t.mode]), " · ", scopeLabel(t)),
+      h("div", {class: "muted"}, `${fmtDT(t.at)} · ${fmtNum(t.items.reduce((a, x) => a + x.s, 0))}/${t.items.length}` + (t.aborted ? ` · abgebrochen nach ${t.items.length} von ${t.planned}` : "") + (t.mode === "probe" ? ` · ≈ ${Math.round(p * 120)}/120 Pkt.` : ""))),
+    h("span", {class: "pill " + lvl(p)}, pctTxt(p)));
+  if(!expandable) return h("div", {class: "item"}, head);
+  const det = h("div");
+  const row = h("div", {class: "item"}, head, h("div", {style: "margin-top:4px"}, deltaEl(t)), det);
+  let open = false;
+  head.style.cursor = "pointer";
+  head.addEventListener("click", () => {
+    open = !open;
+    if(!open) return fill(det);
+    fill(det, moduleBreakdown(t), h("div", {class: "list", style: "margin-top:8px"}, t.items.map(x => {
+      const q = db.questions.find(y => y.id === x.qid);
+      return h("div", {class: "item muted"}, (x.s === 1 ? "✓ " : x.s === 0.5 ? "½ " : "✗ ") + (q ? q.frage.slice(0, 160) : "(Aufgabe gelöscht)"));
+    })), h("div", {class: "actions"},
+      t.items.some(x => x.s < 1) ? h("button", {class: "btn secondary", onclick: () => practiceWrong(t)}, "Falsche nochmal üben") : null,
+      h("button", {class: "link", onclick: () => { if(!confirm("Diesen Test aus dem Verlauf löschen?")) return; db.tests = db.tests.filter(x => x.id !== t.id); save(); go("history"); }}, "Aus Verlauf löschen")));
   });
-  sel.addEventListener("change", draw);
-  main.append(h("div", {class: "card"},
-    h("h2", null, "Fragensammlung"),
-    h("div", {class: "row"}, sel, delSubj),
-    h("div", {style: "margin-top:12px"}, list)));
+  return row;
+}
+function chart(points){
+  if(points.length < 2) return h("p", {class: "muted"}, "Ab zwei Tests siehst du hier deine Entwicklung als Kurve.");
+  const W = 600, H = 180, L = 40, R = 12, T = 12, B = 26;
+  const x = i => L + (W - L - R) * (i / (points.length - 1));
+  const y = p => T + (H - T - B) * (1 - p);
+  return sv("svg", {class: "chart", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Testergebnisse im Zeitverlauf"},
+    [0, 0.5, 0.75, 1].map(g => [sv("line", {class: "grid", x1: L, x2: W - R, y1: y(g), y2: y(g)}), sv("text", {class: "axis", x: L - 6, y: y(g) + 4, "text-anchor": "end"}, Math.round(g * 100) + "%")]).flat(),
+    sv("polyline", {class: "line", points: points.map((p, i) => `${x(i)},${y(p.pct)}`).join(" ")}),
+    points.map((p, i) => sv("circle", {class: "dot-" + lvl(p.pct), cx: x(i), cy: y(p.pct), r: 5}, sv("title", null, `${p.label}: ${pctTxt(p.pct)}`))),
+    sv("text", {class: "axis", x: L, y: H - 6}, points[0].date),
+    sv("text", {class: "axis", x: W - R, y: H - 6, "text-anchor": "end"}, points[points.length - 1].date));
+}
+function renderHistory(main){
+  const st = LS.json("lq2_hist", {});
+  const exSel = examSelect(st.exam != null ? st.exam : "", "Alle Klausuren");
+  const modSel = h("select");
+  const modeSel = h("select", null, h("option", {value: ""}, "Alle Testarten"), Object.entries(MODE).map(([k, v]) => h("option", {value: k}, v)));
+  modeSel.value = st.mode || "";
+  const body = h("div");
+  function draw(){
+    LS.set("lq2_hist", JSON.stringify({exam: exSel.value, mod: modSel.value, mode: modeSel.value}));
+    const mId = modSel.value || null;
+    const tests = db.tests.filter(t => (!exSel.value || t.examId === exSel.value || t.items.some(i => exam(exSel.value).modules.some(m => m.id === i.moduleId))) &&
+      (!modeSel.value || t.mode === modeSel.value) && (!mId || t.items.some(i => i.moduleId === mId)));
+    const pts = tests.slice(-30).map(t => ({pct: testPct(t, mId), date: fmtDT(t.at).split(" ")[0], label: `${MODE[t.mode]} ${fmtDT(t.at)}`})).filter(p => p.pct != null);
+    const avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+    const first3 = avg(pts.slice(0, 3).map(p => p.pct)), last3 = avg(pts.slice(-3).map(p => p.pct));
+    const e = exSel.value ? exam(exSel.value) : null;
+    fill(body,
+      h("div", {class: "card"},
+        h("h3", null, mId ? `Entwicklung: ${mod(mId).name}` : "Entwicklung"),
+        chart(pts),
+        pts.length >= 4 ? h("p", {class: "muted", style: "margin-top:8px"}, `Schnitt der ersten drei Tests: ${pctTxt(first3)} · der letzten drei: ${pctTxt(last3)}`) : null),
+      e ? h("div", {class: "card"},
+        h("h3", null, "Module im Zeitverlauf"),
+        h("p", {class: "muted"}, "Deine letzten Ergebnisse pro Modul, von alt nach neu."),
+        e.modules.map(m => {
+          const res = db.tests.filter(t => t.items.some(i => i.moduleId === m.id)).slice(-6).map(t => testPct(t, m.id));
+          return h("div", {class: "modrow", style: "grid-template-columns:minmax(0,1fr) auto"},
+            h("div", {class: "name"}, shortName(m), h("span", {class: "muted"}, ` ${fmtW(m.weight)} %`)),
+            h("div", null, res.length ? res.map(p => h("span", {class: "pill " + lvl(p)}, pctTxt(p))) : h("span", {class: "muted"}, "noch nicht getestet")));
+        })) : null,
+      h("div", {class: "card"},
+        h("h3", null, `Alle Tests (${tests.length})`),
+        tests.length ? h("p", {class: "muted"}, "Antippen für Details.") : h("p", {class: "muted"}, "Noch keine Tests in dieser Auswahl."),
+        h("div", {class: "list"}, tests.slice().reverse().map(t => testRow(t, true)))));
+  }
+  exSel.addEventListener("change", () => { fillModules(modSel, exSel.value, null, "Alle Module"); draw(); });
+  modSel.addEventListener("change", draw);
+  modeSel.addEventListener("change", draw);
+  if(exSel.value) fillModules(modSel, exSel.value, st.mod, "Alle Module"); else fill(modSel, h("option", {value: ""}, "Alle Module"));
+  main.append(h("div", {class: "card"}, h("h2", null, "Verlauf"),
+    h("div", {class: "row"}, h("div", {class: "grow"}, exSel), h("div", {class: "grow"}, modSel), h("div", {class: "grow"}, modeSel))), body);
   draw();
 }
 
-/* ---------- Ansicht: Einstellungen ---------- */
+/* ===================== Fragen ===================== */
+function renderPool(main){
+  const st = LS.json("lq2_pool", {});
+  const exSel = examSelect(st.exam != null ? st.exam : "", "Alle Klausuren");
+  const modSel = h("select"), chSel = h("select");
+  const list = h("div", {class: "list"});
+  const head = h("div", {class: "muted", style: "margin:10px 0"});
+  const delAll = h("button", {class: "btn danger"}, "Auswahl löschen");
+  function fillCh(){
+    const m = mod(modSel.value);
+    fill(chSel, h("option", {value: ""}, "Alle Kapitel"), m ? m.chapters.map((c, i) => h("option", {value: i + 1}, chLabel(m, i + 1))) : null, m ? h("option", {value: 0}, "Ganzes Modul") : null);
+    if(st.ch != null && [...chSel.options].some(o => o.value == st.ch)) chSel.value = st.ch;
+    chSel.style.display = m ? "" : "none";
+  }
+  function filtered(){
+    return db.questions.filter(q => (!exSel.value || q.examId === exSel.value) && (!modSel.value || q.moduleId === modSel.value) && (chSel.value === "" || q.chapter === +chSel.value));
+  }
+  function draw(){
+    LS.set("lq2_pool", JSON.stringify({exam: exSel.value, mod: modSel.value, ch: chSel.value}));
+    const qs = filtered().slice().reverse();
+    head.textContent = `${qs.length} Aufgaben · ${qs.filter(q => q.seen && q.lastScore === 1).length} sitzen · ${qs.filter(q => q.seen && q.lastScore < 1).length} zuletzt falsch · ${qs.filter(q => !q.seen).length} neu`;
+    delAll.style.display = qs.length && (modSel.value || exSel.value) ? "" : "none";
+    fill(list, qs.length ? null : h("p", {class: "muted"}, "Keine Aufgaben in dieser Auswahl."), qs.slice(0, 300).map(q => {
+      const m = mod(q.moduleId);
+      const star = h("button", {class: "link", title: "als wichtig markieren", onclick: () => { q.wichtig = !q.wichtig; save(); star.textContent = q.wichtig ? "★" : "☆"; }}, q.wichtig ? "★" : "☆");
+      return h("div", {class: "item"},
+        h("div", {class: "between"},
+          h("div", null, q.frage.length > 200 ? q.frage.slice(0, 200) + " …" : q.frage),
+          h("div", {class: "row", style: "flex-wrap:nowrap"}, star,
+            h("button", {class: "link", onclick: () => { if(!confirm("Diese Aufgabe löschen?")) return; db.questions = db.questions.filter(x => x.id !== q.id); save(); draw(); }}, "Löschen"))),
+        h("div", {class: "muted"}, `${TYPE_LABEL[q.typ]} · ${shortName(m)}${q.chapter ? " · " + chLabel(m, q.chapter) : ""} · ` +
+          (q.seen ? `${q.right || 0}× richtig, ${q.wrong || 0}× falsch · wieder am ${fmtDate(q.due)}` : "neu")),
+        h("details", null, h("summary", {class: "muted", style: "font-weight:400"}, "Lösung"), solutionText(q)));
+    }));
+  }
+  delAll.addEventListener("click", () => {
+    const qs = filtered();
+    if(!confirm(`${qs.length} Aufgaben löschen? Der Testverlauf bleibt erhalten.`)) return;
+    const ids = new Set(qs.map(q => q.id));
+    db.questions = db.questions.filter(q => !ids.has(q.id)); save(); draw();
+  });
+  exSel.addEventListener("change", () => { if(exSel.value) fillModules(modSel, exSel.value, null, "Alle Module"); else fill(modSel, h("option", {value: ""}, "Alle Module")); fillCh(); draw(); });
+  modSel.addEventListener("change", () => { fillCh(); draw(); });
+  chSel.addEventListener("change", draw);
+  if(exSel.value) fillModules(modSel, exSel.value, st.mod, "Alle Module"); else fill(modSel, h("option", {value: ""}, "Alle Module"));
+  fillCh();
+  main.append(h("div", {class: "card"}, h("h2", null, "Aufgabensammlung"),
+    h("div", {class: "row"}, h("div", {class: "grow"}, exSel), h("div", {class: "grow"}, modSel), h("div", {class: "grow"}, chSel)),
+    head, h("div", {class: "actions", style: "margin-top:0"}, delAll), list));
+  draw();
+}
+
+/* ===================== Einstellungen ===================== */
 function renderSettings(main){
   const key = h("input", {type: "password", value: getKey(), placeholder: "AQ.… oder AIza…", autocomplete: "off"});
   const show = h("button", {class: "link", onclick: () => { key.type = key.type === "password" ? "text" : "password"; }}, "anzeigen");
   const model = h("input", {type: "text", value: getModel(), list: "models"});
   const dl = h("datalist", {id: "models"});
-  const daily = h("input", {type: "range", min: 5, max: 10, value: getDaily(), style: "width:100%"});
+  const daily = h("input", {type: "range", min: 5, max: 20, value: getDaily(), style: "width:100%"});
   const dailyLbl = h("span", null, daily.value);
   daily.addEventListener("input", () => dailyLbl.textContent = daily.value);
   const status = h("div", {class: "status"});
-
-  const saveBtn = h("button", {class: "btn", onclick: () => {
-    LS.set("lq_key", key.value.trim());
-    LS.set("lq_model", model.value.trim().replace(/^models\//, ""));
-    LS.set("lq_daily", daily.value);
-    status.className = "status"; status.textContent = "Gespeichert.";
-  }}, "Speichern");
+  const persist = () => { LS.set("lq_key", key.value.trim()); LS.set("lq_model", model.value.trim().replace(/^models\//, "")); LS.set("lq_daily", daily.value); };
+  const saveBtn = h("button", {class: "btn", onclick: () => { persist(); status.className = "status"; status.textContent = "Gespeichert."; }}, "Speichern");
   const testBtn = h("button", {class: "btn secondary", onclick: async () => {
-    LS.set("lq_key", key.value.trim());
-    LS.set("lq_model", model.value.trim().replace(/^models\//, ""));
-    status.className = "status";
-    status.replaceChildren(h("span", {class: "spinner"}), "Teste Verbindung …");
+    persist(); status.className = "status"; status.replaceChildren(h("span", {class: "spinner"}), "Teste Verbindung …");
     try{
-      const r = await fetch(`${API}/models?pageSize=200`, {headers: {"x-goog-api-key": key.value.trim()}});
-      const d = await r.json().catch(() => ({}));
-      if(!r.ok) throw new Error((d.error && d.error.message) || r.statusText);
-      const names = (d.models || [])
-        .filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && /gemini/i.test(m.name))
-        .map(m => m.name.replace(/^models\//, ""));
-      dl.replaceChildren(...names.map(n => h("option", {value: n})));
+      const names = (await listModels(key.value.trim())).filter(n => /gemini/.test(n));
+      fill(dl, names.map(n => h("option", {value: n})));
       const ok = names.includes(model.value.trim());
       status.className = "status" + (ok ? "" : " err");
-      status.textContent = ok
-        ? `Verbindung klappt. Modell „${model.value.trim()}“ ist verfügbar.`
-        : `Key funktioniert, aber das Modell „${model.value.trim()}“ fehlt in der Liste. Klick ins Modellfeld, um ein verfügbares auszuwählen.`;
+      status.textContent = ok ? `Verbindung klappt. Modell „${model.value.trim()}“ ist verfügbar.` : "Key funktioniert, aber das Modell fehlt. Tipp ins Modellfeld und wähl ein Flash-Modell aus der Liste.";
     }catch(e){ status.className = "status err"; status.textContent = "Fehler: " + e.message; }
   }}, "Verbindung testen");
 
+  // Struktur
+  const struct = h("div");
+  function drawStruct(){
+    fill(struct, db.exams.map(e => {
+      const name = h("input", {type: "text", value: e.name});
+      const date = h("input", {type: "date", value: e.date || ""});
+      const sumEl = h("span", {class: "muted"});
+      const rows = h("div");
+      const updSum = () => { const s = [...rows.querySelectorAll("input[data-w]")].reduce((a, i) => a + (parseFloat(i.value.replace(",", ".")) || 0), 0); sumEl.textContent = `Summe Gewichte: ${fmtW(s)} %`; };
+      const modRow = m => {
+        const n = h("input", {type: "text", value: m.name, "data-n": 1});
+        const sh = h("input", {type: "text", value: m.short || "", placeholder: "Kurzname", "data-s": 1});
+        const w = h("input", {type: "text", inputmode: "decimal", value: fmtW(m.weight), "data-w": 1, style: "width:80px", oninput: updSum});
+        const ch = h("textarea", {"data-c": 1, style: "min-height:70px", placeholder: "Leer lassen, wenn das Modul nicht in Kapitel aufgeteilt ist"}, m.chapters.join("\n"));
+        const chCount = h("input", {type: "number", min: 0, max: 40, value: m.chapters.length, style: "width:80px", oninput: () => {
+          const k = Math.max(0, Math.min(40, parseInt(chCount.value, 10) || 0));
+          const cur = ch.value.split("\n").map(s => s.trim()).filter(Boolean);
+          ch.value = Array.from({length: k}, (_, i) => cur[i] || `Kapitel ${i + 1}`).join("\n");
+        }});
+        const r = h("div", {class: "modedit", "data-id": m.id},
+          h("div", {class: "row"}, h("div", {class: "grow"}, n), w, h("span", null, "%")),
+          h("div", {class: "row", style: "margin-top:6px"}, h("div", {class: "grow"}, sh), h("span", {class: "muted"}, "Kapitel:"), chCount),
+          h("details", {style: "margin-top:6px"}, h("summary", {class: "muted", style: "font-weight:400"}, "Kapitelnamen (eine Zeile pro Kapitel)"), ch),
+          h("button", {class: "link", style: "margin-top:6px", onclick: () => {
+            const n = db.questions.filter(q => q.moduleId === m.id).length;
+            if(!confirm(`Modul „${m.name}“${n ? ` und ${n} Aufgaben` : ""} löschen?`)) return;
+            e.modules = e.modules.filter(x => x.id !== m.id); db.questions = db.questions.filter(q => q.moduleId !== m.id); save(); drawStruct();
+          }}, "Modul löschen"));
+        return r;
+      };
+      put(rows, e.modules.map(modRow));
+      updSum();
+      const saveE = h("button", {class: "btn", onclick: () => {
+        e.name = name.value.trim() || e.name; e.date = date.value;
+        for(const r of rows.children){
+          const m = e.modules.find(x => x.id === r.dataset.id); if(!m) continue;
+          m.name = r.querySelector("[data-n]").value.trim() || m.name;
+          m.short = r.querySelector("[data-s]").value.trim();
+          m.weight = parseFloat(r.querySelector("[data-w]").value.replace(",", ".")) || 0;
+          m.chapters = r.querySelector("[data-c]").value.split("\n").map(s => s.trim()).filter(Boolean);
+        }
+        save(); drawStruct(); alert("Struktur gespeichert.");
+      }}, "Speichern");
+      const addM = h("button", {class: "btn secondary", onclick: () => { e.modules.push({id: uid(), name: "Neues Modul", short: "", weight: 0, chapters: []}); save(); drawStruct(); }}, "Modul hinzufügen");
+      return h("details", {class: "sub"}, h("summary", null, e.name),
+        h("label", {class: "field"}, "Name"), name, h("label", {class: "field"}, "Klausurdatum"), date,
+        h("label", {class: "field"}, "Module"), sumEl, rows, h("div", {class: "actions"}, saveE, addM));
+    }));
+  }
+  drawStruct();
+
   const exportBtn = h("button", {class: "btn secondary", onclick: () => {
-    const blob = new Blob([JSON.stringify(db, null, 2)], {type: "application/json"});
+    const blob = new Blob([JSON.stringify(db, null, 1)], {type: "application/json"});
     const a = h("a", {href: URL.createObjectURL(blob), download: `lernquiz-backup-${today()}.json`});
     document.body.append(a); a.click(); a.remove();
     LS.set("lq_lastBackup", today());
@@ -717,9 +1314,9 @@ function renderSettings(main){
   const importFile = h("input", {type: "file", accept: ".json,application/json", style: "display:none", onchange: async () => {
     try{
       const d = JSON.parse(await importFile.files[0].text());
-      if(!Array.isArray(d.subjects) || !Array.isArray(d.questions)) throw new Error("Das ist keine Lernquiz-Sicherung.");
-      if(!confirm(`Backup mit ${d.subjects.length} Fächern und ${d.questions.length} Fragen laden? Der aktuelle Stand wird ersetzt.`)) return;
-      db = Object.assign({history: []}, d); save(); go("home");
+      if(d.v !== 2 || !Array.isArray(d.exams)) throw new Error("Das ist kein Backup dieser Version.");
+      if(!confirm(`Backup mit ${d.questions.length} Aufgaben und ${d.tests.length} Tests laden? Der aktuelle Stand wird ersetzt.`)) return;
+      db = Object.assign({questions: [], tests: []}, d); save(); go("home");
     }catch(e){ alert("Import fehlgeschlagen: " + e.message); }
   }});
   const lastBackup = LS.get("lq_lastBackup", "");
@@ -727,25 +1324,24 @@ function renderSettings(main){
   main.append(
     h("div", {class: "card"},
       h("h2", null, "Gemini"),
-      h("p", {class: "muted"}, "Den kostenlosen Key bekommst du in Google AI Studio. Er wird nur hier in diesem Browser gespeichert, nicht auf GitHub."),
+      h("p", {class: "muted"}, "Der Key bleibt nur in diesem Browser gespeichert."),
       h("label", {class: "field"}, "API-Key ", show), key,
       h("label", {class: "field"}, "Modell"), model, dl,
-      h("p", {class: "muted", style: "margin-top:6px"}, "Wenn das Modell nicht klappt: „Verbindung testen“ drücken und im Modellfeld ein anderes Flash-Modell wählen."),
-      h("label", {class: "field"}, "Fragen im Tagesquiz: ", dailyLbl), daily,
+      h("label", {class: "field"}, "Aufgaben pro Wiederholung: ", dailyLbl), daily,
       h("div", {class: "actions"}, saveBtn, testBtn), status),
     h("div", {class: "card"},
-      h("h2", null, "Daten sichern"),
-      h("p", {class: "muted"}, "Deine Fragen und dein Lernstand liegen nur in diesem Browser. Lad ab und zu ein Backup herunter, z. B. in deine Cloud."
-        + (lastBackup ? ` Letztes Backup: ${fmtDate(lastBackup)}.` : " Bisher kein Backup.")),
-      h("div", {class: "actions"}, exportBtn,
-        h("button", {class: "btn secondary", onclick: () => importFile.click()}, "Backup laden"), importFile)),
+      h("h2", null, "Klausuren, Module und Kapitel"),
+      h("p", {class: "muted"}, "Hier trägst du ein, wie viele Kapitel ein Modul hat. Kleine Module kannst du ohne Kapitel lassen."),
+      struct),
     h("div", {class: "card"},
-      h("h3", null, "Alles zurücksetzen"),
-      h("button", {class: "btn danger", onclick: () => {
-        if(!confirm("Wirklich alle Fächer, Fragen und den Lernstand löschen?")) return;
-        db = {subjects: [], questions: [], history: []}; save(); go("home");
-      }}, "Alle Daten löschen"))
-  );
+      h("h2", null, "Daten sichern"),
+      h("p", {class: "muted"}, "Aufgaben, Testverlauf und Struktur liegen nur in diesem Browser. Gespeicherte PDFs sind im Backup nicht enthalten." + (lastBackup ? ` Letztes Backup: ${fmtDate(lastBackup)}.` : " Bisher kein Backup.")),
+      h("div", {class: "actions"}, exportBtn, h("button", {class: "btn secondary", onclick: () => importFile.click()}, "Backup laden"), importFile)),
+    h("div", {class: "card"},
+      h("h3", null, "Zurücksetzen"),
+      h("div", {class: "actions"},
+        h("button", {class: "btn danger", onclick: () => { if(!confirm("Alle Tests aus dem Verlauf löschen? Aufgaben bleiben.")) return; db.tests = []; save(); go("home"); }}, "Nur Verlauf löschen"),
+        h("button", {class: "btn danger", onclick: () => { if(!confirm("Wirklich alles löschen (Aufgaben, Verlauf, Struktur)? Gespeicherte PDFs bleiben.")) return; db = defaultDb(); save(); go("home"); }}, "Alles löschen"))));
 }
 
 go("home");

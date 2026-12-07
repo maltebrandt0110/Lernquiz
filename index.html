@@ -217,7 +217,7 @@ try{ localStorage.removeItem("lq_data"); }catch(e){}
 if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 const getKey = () => LS.get("lq_key", "").trim();
-const getModel = () => LS.get("lq_model", "gemini-3.8-flash").trim() || "gemini-3.8-flash";
+const getModel = () => LS.get("lq_model", "gemini-3.5-flash").trim() || "gemini-3.5-flash";
 const getDaily = () => Math.min(20, Math.max(5, parseInt(LS.get("lq_daily", "10"), 10) || 10));
 
 function exam(id){ return db.exams.find(e => e.id === id); }
@@ -383,13 +383,20 @@ async function pickModel(key){
   names.sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || ver(b) - ver(a) || a.length - b.length);
   return names[0] || null;
 }
-let geminiStatus = null; // optionaler Callback für Statusmeldungen beim Wiederholen
+let geminiStatus = null; // optionaler Callback für Statusmeldungen
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function fallbackModels(key, current){
+/* Tageslimits gelten pro Modell und werden um Mitternacht Pazifikzeit (bei uns 9 Uhr) zurückgesetzt */
+function quotaDay(){ return new Date().toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"}); }
+function exhausted(){ const x = LS.json("lq2_exhausted", {}); return x.day === quotaDay() ? x.models || [] : []; }
+function markExhausted(m){ const list = exhausted(); if(!list.includes(m)) list.push(m); LS.set("lq2_exhausted", JSON.stringify({day: quotaDay(), models: list})); }
+async function fallbackModels(key, skip, preferred){
   const ver = n => parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1]);
-  const names = (await listModels(key)).filter(n => /^gemini-.*flash/.test(n) && n !== current && !/image|tts|audio|live|embed|thinking/.test(n));
-  names.sort((a, b) => (/lite/.test(a) - /lite/.test(b)) || (/preview|exp/.test(a) - /preview|exp/.test(b)) || ver(b) - ver(a));
-  return names.slice(0, 3);
+  const pv = ver(preferred || "") || 99;
+  const names = (await listModels(key)).filter(n => /^gemini-.*flash/.test(n) && !skip.includes(n) && !/image|tts|audio|live|embed|thinking/.test(n));
+  // Reihenfolge: volle Flash-Modelle unterhalb des eingestellten (absteigend), dann neuere, zuletzt Lite-Modelle
+  names.sort((a, b) => (/lite/.test(a) - /lite/.test(b)) || ((ver(a) > pv) - (ver(b) > pv)) || (/preview|exp/.test(a) - /preview|exp/.test(b))
+    || (ver(a) > pv ? ver(a) - ver(b) : ver(b) - ver(a)));
+  return names.slice(0, 6);
 }
 async function callModel(model, key, body){
   let res;
@@ -401,43 +408,51 @@ async function callModel(model, key, body){
   const data = await res.json().catch(() => ({}));
   return {res, data, msg: (data.error && data.error.message) || res.statusText};
 }
+const isDaily = r => r.res && r.res.status === 429 && /per ?day|PerDay|daily/i.test(r.msg);
+const isBusy = r => r.network || (r.res && ([500, 502, 503, 504].includes(r.res.status) || (r.res.status === 429 && !isDaily(r))));
 async function gemini(parts, schema, temperature){
   const key = getKey();
   if(!key) throw new Error("Kein API-Key hinterlegt. Trag ihn unter „Einstellungen“ ein.");
   const say = t => { try{ geminiStatus && geminiStatus(t); }catch(e){} };
-  let model = getModel().replace(/^models\//, "");
   const body = JSON.stringify({contents: [{role: "user", parts}], generationConfig: {responseMimeType: "application/json", responseSchema: schema, temperature}});
-  const busy = r => r.network || [500, 502, 503, 504].includes(r.res.status) || (r.res.status === 429 && !/quota|per day|limit: 0/i.test(r.msg));
-  let r = await callModel(model, key, body);
-  // überlastet: zweimal kurz warten und neu versuchen
-  for(const wait of [4, 10]){
-    if(r.res && r.res.ok || !busy(r)) break;
-    say(`Gemini ist gerade überlastet. Neuer Versuch in ${wait} Sekunden …`);
-    await sleep(wait * 1000);
-    r = await callModel(model, key, body);
-  }
-  // immer noch überlastet oder Modell weg: auf ein anderes Flash-Modell ausweichen
-  if(!(r.res && r.res.ok) && (busy(r) || (r.res && r.res.status === 404))){
-    const gone = !!(r.res && r.res.status === 404); // Modell abgeschaltet: Ersatz dauerhaft merken
-    const others = await fallbackModels(key, model).catch(() => []);
-    for(const m of others){
-      say(`Weiche auf ${m} aus …`);
-      const r2 = await callModel(m, key, body);
-      if(r2.res && r2.res.ok){ if(gone) LS.set("lq_model", m); r = r2; model = m; break; }
-      if(r2.res && r2.res.status === 404) continue;
-      r = r2;
+  const preferred = getModel().replace(/^models\//, "");
+  const tried = [];
+  let queue = exhausted().includes(preferred) ? [] : [preferred];
+  let fallbacksLoaded = false, r = null, used = null, dailyHit = false;
+  while(true){
+    if(!queue.length){
+      if(fallbacksLoaded) break;
+      fallbacksLoaded = true;
+      queue = await fallbackModels(key, [...tried, ...exhausted()], preferred).catch(() => []);
+      if(!queue.length) break;
     }
+    const m = queue.shift();
+    tried.push(m);
+    if(m !== preferred) say(`Weiche auf ${m} aus …`);
+    r = await callModel(m, key, body);
+    if(isBusy(r) && !r.network){
+      say("Gemini ist gerade überlastet. Neuer Versuch in 5 Sekunden …");
+      await sleep(5000);
+      r = await callModel(m, key, body);
+    }
+    if(r.res && r.res.ok){ used = m; break; }
+    if(isDaily(r)){ markExhausted(m); dailyHit = true; continue; }
+    if(r.res && r.res.status === 404) continue;
+    if(isBusy(r)) continue;
+    break; // anderer Fehler (Key, Dateigröße …): nicht weiter probieren
   }
+  if(!r) throw new Error("Für heute sind die kostenlosen Anfragen aller Gemini-Modelle aufgebraucht. Sie werden morgen um 9 Uhr zurückgesetzt. Bis dahin geht es über die Gemini-App (unten im Kapitel-Check).");
   if(r.network) throw new Error("Keine Verbindung zu Gemini. Bist du online?");
   const {res, data, msg} = r;
   if(!res.ok){
-    if([500, 502, 503, 504].includes(res.status)) throw new Error("Gemini ist gerade überlastet, auch die Ausweichmodelle. Das ist meist nach ein paar Minuten vorbei. Probier es gleich nochmal oder nimm solange den Weg über die Gemini-App.");
-    if(res.status === 429) throw new Error("Das Limit der kostenlosen Gemini-Stufe ist gerade erreicht. Warte eine Minute oder nimm den Weg über die Gemini-App. (" + msg + ")");
-    if(res.status === 404) throw new Error(`Das Modell „${model}“ gibt es nicht. Wähl unter „Einstellungen“ ein anderes.`);
+    if(isDaily(r) || (dailyHit && isBusy(r))) throw new Error("Für heute sind die kostenlosen Anfragen aller verfügbaren Gemini-Modelle aufgebraucht. Sie werden morgen um 9 Uhr zurückgesetzt. Bis dahin geht es über die Gemini-App (unten im Kapitel-Check).");
+    if(isBusy(r)) throw new Error("Gemini ist gerade überlastet, auch die Ausweichmodelle. Das ist meist nach ein paar Minuten vorbei. Probier es gleich nochmal oder nimm solange den Weg über die Gemini-App.");
+    if(res.status === 404) throw new Error(`Das Modell „${preferred}“ gibt es nicht. Wähl unter „Einstellungen“ ein anderes.`);
     if(res.status === 413 || /too large|payload|exceeds/i.test(msg)) throw new Error("Die Dateien sind für eine Anfrage zu groß. Wähl weniger Material aus oder lad ein kürzeres Skript hoch.");
     if(/api key|API_KEY|unauthenticated/i.test(msg)) throw new Error("Gemini akzeptiert den API-Key nicht. Prüf ihn unter „Einstellungen“. (" + msg + ")");
     throw new Error(`Gemini-Fehler ${res.status}: ${msg}`);
   }
+  LS.set("lq2_lastModel", used);
   const cand = data.candidates && data.candidates[0];
   const text = ((cand && cand.content && cand.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join("");
   if(!text){
